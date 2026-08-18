@@ -8,21 +8,22 @@
 // colors for use across theme.
 // --------------------------------------------------
 
-$whitesmoke   : #f5f5f5;
-$gainsboro    : #eee;
-$gray-lighter : #ddd;
-$grey-light   : #ccc;
-$grey         : #bbb;
-$grey-dark    : #999;
-$grey-dim     : #666;
-$black-light  : #555;
-$black-dim    : #333;
-$black-deep   : #222;
-$red          : #ff2a2a;
-$blue-bright  : #87daff;
-$blue         : #0684bd;
-$blue-deep    : #262a30;
-$orange       : #fc6423;
+$whitesmoke   : #c9d1d9;
+$gainsboro    : #21262d;
+$gray-lighter : #30363d;
+$grey-light   : #484f58;
+$grey         : #6e7681;
+$grey-dark    : #8b949e;
+$grey-dim     : #6e7681;
+$black-light  : #c9d1d9;
+$black-dim    : #8b949e;
+$black-deep   : #161b22;
+$canvas       : #0d1117;
+$red          : #ff7b72;
+$blue-bright  : #79c0ff;
+$blue         : #58a6ff;
+$blue-deep    : #1f6feb;
+$orange       : #ffa657;
 
 
 
@@ -35,19 +36,17 @@ $text-color                   : $black-light;
 
 // Global link color.
 $link-color                   : $black-light;
-$link-hover-color             : $black-deep;
-$link-decoration-color        : $grey-light;
-$link-decoration-hover-color  : $black-deep;
+$link-hover-color             : $blue;
 
 // Global border color.
 $border-color                 : $grey-light;
 
 // Background color for <body>
-$body-bg-color                : white;
+$body-bg-color                : $canvas;
 
 // Selection
-$selection-bg                 : $blue-deep;
-$selection-color              : white;
+$selection-bg                 : rgba(56, 139, 253, 0.4);
+$selection-color              : $whitesmoke;
 
 
 
@@ -62,7 +61,10 @@ $selection-color              : white;
 }
 
 // Font families.
-$font-family-chinese      : "PingFang SC", "Microsoft YaHei";
+$font-family-chinese      : "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+                              "Microsoft YaHei", "Source Han Sans SC",
+                              "Source Han Sans CN", "Noto Sans CJK SC",
+                              "WenQuanYi Micro Hei", "Heiti SC", sans-serif;
 
 $font-family-base         : $font-family-chinese, sans-serif;
 $font-family-base         : if(get_font_family('global'), (get_font_family('global'), $font-family-chinese, sans-serif), $font-family-base);
@@ -76,8 +78,11 @@ $font-family-headings     : if(get_font_family('headings'), (get_font_family('he
 $font-family-posts        : $font-family-base;
 $font-family-posts        : if(get_font_family('posts'), (get_font_family('posts'), $font-family-base), $font-family-posts);
 
-$font-family-monospace    : consolas, Menlo, $font-family-chinese, monospace;
-$font-family-monospace    : if(get_font_family('codes'), (get_font_family('codes'), consolas, Menlo, $font-family-chinese, monospace), $font-family-monospace);
+$font-family-monospace    : "IBM Plex Mono", "SFMono-Regular", Consolas,
+                              "Liberation Mono", Menlo,
+                              "Source Han Mono SC", "Noto Sans Mono CJK SC",
+                              monospace;
+$font-family-monospace    : if(get_font_family('codes'), (get_font_family('codes'), "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Source Han Mono SC", "Noto Sans Mono CJK SC", monospace), $font-family-monospace);
 
 $font-family-icons        : 'FontAwesome';
 
@@ -132,10 +137,8 @@ $table-content-alignment        : left;
 $table-content-vertical         : middle;
 $table-th-font-weight           : 700;
 $table-cell-padding             : 8px;
-$table-cell-border-right-color  : $gainsboro;
-$table-cell-border-bottom-color : $gray-lighter;
-$table-row-odd-bg-color         : #f9f9f9;
-$table-row-hover-bg-color       : $whitesmoke;
+$table-row-odd-bg-color         : $black-deep;
+$table-row-hover-bg-color       : $gainsboro;
 
 
 
@@ -144,7 +147,7 @@ $table-row-hover-bg-color       : $whitesmoke;
 $code-font-family               : $font-family-monospace;
 $code-font-size                 : 13px;
 $code-font-size                 : if(type-of(jekyll-config('font.codes.size')) == 'number', jekyll-config('font.codes.size') + px, $code-font-size);
-$code-border-radius             : 3px;
+$code-border-radius             : 6px;
 $code-foreground                : $black-light;
 $code-background                : $gainsboro;
 
@@ -153,9 +156,7 @@ $code-background                : $gainsboro;
 // Buttons
 // --------------------------------------------------
 
-$btn-font-weight                : normal;
-
-$btn-default-radius             : 0;
+$btn-default-radius             : 6px;
 $btn-default-bg                 : $black-deep;
 $btn-default-color              : white;
 $btn-default-font-size          : 14px;
@@ -170,33 +171,20 @@ $btn-default-hover-border-color : $black-deep;
 // Pagination
 // --------------------------------------------------
 
-$pagination-border              : $gainsboro;
-
-$pagination-link-bg             : transparent;
-$pagination-link-color          : $link-color;
-$pagination-link-border         : $gainsboro;
-
-$pagination-link-hover-bg       : transparent;
-$pagination-link-hover-color    : $link-color;
-$pagination-link-hover-border   : $black-deep;
-
-$pagination-active-bg           : $grey-light;
-$pagination-active-color        : white;
-$pagination-active-border       : $grey-light;
+$pagination-link-color          : $blue;
+$pagination-link-hover-color    : $blue-bright;
 
 
 
 // Layout sizes
 // --------------------------------------------------
 
-$main-desktop                   : 960px;
-$main-desktop-large             : 1200px;
+$main-desktop                   : 1160px;
+$main-desktop-large             : 1400px;
 
-$content-desktop                : 700px;
-$content-desktop-large          : 900px;
+$content-desktop                : 900px;
+$content-desktop-large          : 1100px;
 $content-desktop-padding        : 40px;
-
-$sidebar-desktop                : 240px;
 
 $footer-height                  : 50px;
 
@@ -207,7 +195,7 @@ $gap-between-main-and-footer    : 100px;
 // Headband
 // --------------------------------------------------
 $headband-height                : 3px;
-$headband-bg                    : $black-deep;
+$headband-bg                    : $blue-deep;
 
 
 
@@ -219,8 +207,8 @@ $head-bg                        : transparent;
 
 // Site Meta
 $site-meta-text-align           : center;
-$brand-color                    : white;
-$brand-hover-color              : white;
+$brand-color                    : $whitesmoke;
+$brand-hover-color              : $blue;
 $brand-bg                       : $black-deep;
 
 $logo-font-size                 : 20px;
@@ -232,7 +220,7 @@ $subtitle-color                 : $grey-dark;
 
 // Menu
 $menu-link-border               : transparent;
-$menu-link-hover-border         : $black-deep;
+$menu-link-hover-border         : $blue;
 
 
 
@@ -242,11 +230,11 @@ $posts-expand-title-font-weight : $font-weight-normal;
 $post-copyright : (
   margin: 2em 0 0,
   padding: .5em 1em,
-  bg: #f9f9f9,
+  bg: $black-deep,
   border: (
     width: 3px,
     style: solid,
-    color: #ff1700
+    color: $red
   )
 );
 
@@ -254,12 +242,6 @@ $post-copyright : (
 // Posts Collpase
 // --------------------------------------------------
 $posts-collapse-left            : 55px;
-$posts-collapse-left-mobile     : 5px;
-
-$read-more-color                : white;
-$read-more-font-size            : 14px;
-$read-more-bg-color             : $black-deep;
-$read-more-border-radius        : 0;
 
 
 
@@ -289,19 +271,8 @@ $site-description-align               : center;
 
 $site-state-align                     : center;
 $site-state-item-count-font-size      : 18px;
-$site-state-item-count-color          : inherit;
 $site-state-item-name-font-size       : 13px;
 $site-state-item-name-color           : inherit;
-$site-state-item-border-color         : $black-dim;
-
-$toc-link-color                       : $grey-dark;
-$toc-link-border-color                : $black-light;
-$toc-link-hover-color                 : $grey-light;
-$toc-link-hover-border-color          : $grey-light;
-$toc-link-active-color                : $sidebar-highlight;
-$toc-link-active-border-color         : $sidebar-highlight;
-$toc-link-active-current-color        : $sidebar-highlight;
-$toc-link-active-current-border-color : $sidebar-highlight;
 
 
 // Components
@@ -313,7 +284,7 @@ $b2t-position-bottom          : -100px;
 $b2t-position-bottom-on       : 19px;
 $b2t-position-right           : 30px;
 $b2t-font-size                : 12px;
-$b2t-color                    : white;
+$b2t-color                    : $whitesmoke;
 $b2t-bg-color                 : $black-deep;
 
 // full-image

@@ -3,8 +3,9 @@
 
 @import "buttons";
 @import "pagination";
-@import "comments";
 @import "tag-cloud";
+
+@import "third-party/localsearch";
 
 @import "back-to-top-sidebar";
 @import "back-to-top";
@@ -19,6 +20,5 @@
 @import "post/post";
 @import "sidebar/sidebar";
 @import "footer/footer";
-@import "third-party/third-party";
 
 @import "pages/pages";

@@ -10,8 +10,14 @@
   border-bottom: 1px solid transparent;
   font-size: 14px;
   color: $sidebar-nav-color;
+  padding: 4px 8px;
+  border-radius: 6px;
+  @include the-transition();
 
-  &:hover { color: $sidebar-nav-hover-color; }
+  &:hover {
+    color: $sidebar-nav-hover-color;
+    background: $gainsboro;
+  }
 }
 
 .page-post-detail .sidebar-nav-toc { padding: 0 5px; }
@@ -19,10 +25,14 @@
 .page-post-detail .sidebar-nav-overview { margin-left: 10px; }
 
 .sidebar-nav .sidebar-nav-active {
-  color: $sidebar-highlight;
-  border-bottom-color: $sidebar-highlight;
+  color: $blue;
+  background: rgba(88, 166, 255, 0.1);
+  border-bottom-color: transparent;
 
-  &:hover { color: $sidebar-highlight; }
+  &:hover {
+    color: $blue;
+    background: rgba(88, 166, 255, 0.15);
+  }
 }
 
 .sidebar-panel { display: none; }

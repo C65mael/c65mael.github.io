@@ -1,12 +1,9 @@
----
-title: about
-date: 1912-10-10 00:00:00
----
 <img align="left" alt="React" width="100%" style="padding-right:10px;" src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:2d00f7,11:6a00f4,22:8900f2,33:a100f2,44:b100e8,55:bc00dd,66:d100d1,77:db00b6,88:e500a4,99:f20089,100:f20089&text=Welcome%20to%20my%20GitHub&reversal=true&section=header&fontAlignY=45&fontSize=40&textBg=false&animation=twinkling&fontColor=FFFFFF" />
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Chiron+Sung+HK&duration=4500&pause=1000&color=0000AA&background=DE000000&center=true&width=435&lines=%E4%B8%89%E6%B0%91%E4%B8%BB%E7%BE%A9%EF%BC%8C%E5%90%BE%E5%9C%8B%E6%89%80%E5%AE%97;%E4%BB%A5%E5%BB%BA%E6%B0%91%E5%9C%8B%EF%BC%8C%E4%BB%A5%E9%80%B2%E5%A4%A7%E5%90%8C;%E5%92%A8%E7%88%BE%E5%A4%9A%E5%A3%AB%EF%BC%8C%E7%82%BA%E6%B0%91%E5%89%8D%E9%8B%92;%E5%A4%99%E5%A4%9C%E5%8C%AA%E6%87%88%EF%BC%8C%E4%B8%BB%E7%BE%A9%E6%98%AF%E5%BE%9E;%E7%9F%A2%E5%8B%A4%E7%9F%A2%E5%8B%87%EF%BC%8C%E5%BF%85%E4%BF%A1%E5%BF%85%E5%BF%A0;%E4%B8%80%E5%BF%83%E4%B8%80%E5%BE%B7%EF%BC%8C%E8%B2%AB%E5%BE%B9%E5%A7%8B%E7%B5%82" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Google+Sans+Code&duration=4000&pause=1000&center=true&vCenter=true&width=435&lines=%E5%B1%B1%E5%B7%9D%E5%A3%AF%E9%BA%97%EF%BC%8C%E7%89%A9%E7%94%A2%E8%B1%90%E9%9A%86;%E7%82%8E%E9%BB%83%E4%B8%96%E8%83%84%EF%BC%8C%E6%9D%B1%E4%BA%9E%E7%A8%B1%E9%9B%84;%E6%AF%8B%E8%87%AA%E6%9A%B4%E8%87%AA%E6%A3%84%EF%BC%8C%E6%AF%8B%E6%95%85%E6%AD%A5%E8%87%AA%E5%B0%81;%E5%85%89%E6%88%91%E6%B0%91%E6%97%8F%EF%BC%8C%E4%BF%83%E9%80%B2%E5%A4%A7%E5%90%8C;%E5%89%B5%E6%A5%AD%E7%B6%AD%E8%89%B1%EF%BC%8C%E7%B7%AC%E6%87%B7%E8%AB%B8%E5%85%88%E7%83%88;%E5%AE%88%E6%88%90%E4%B8%8D%E6%98%93%EF%BC%8C%E8%8E%AB%E5%BE%92%E5%8B%99%E8%BF%91%E5%8A%9F;%E5%90%8C%E5%BF%83%E5%90%8C%E5%BE%B7%EF%BC%8C%E8%B2%AB%E5%BE%B9%E5%A7%8B%E7%B5%82;%E9%9D%92%E5%A4%A9%E7%99%BD%E6%97%A5%E6%BB%BF%E5%9C%B0%E7%B4%85;%E5%90%8C%E5%BF%83%E5%90%8C%E5%BE%B7%EF%BC%8C%E8%B2%AB%E5%BE%B9%E5%A7%8B%E7%B5%82;%E9%9D%92%E5%A4%A9%E7%99%BD%E6%97%A5%E6%BB%BF%E5%9C%B0%E7%B4%85" alt="Typing SVG" />
 </p>
+
 
 <div style="
   height:6px;

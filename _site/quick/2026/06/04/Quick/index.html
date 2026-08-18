@@ -1,0 +1,970 @@
+
+<!doctype html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="theme-next muse use-motion" lang="zh-tw">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/assets/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/assets/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/assets/css/main.css?v=5.1.1" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="" />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="C65mael's Blog" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=5.1.1" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="description" content="re">
+<meta name="keywords" content="C65mael, c65mael">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quick">
+<meta property="og:url" content="/quick/2026/06/04/Quick/">
+<meta property="og:site_name" content="C65mael&apos;s Blog">
+<meta property="og:description" content="re">
+<meta property="og:locale" content="zh-tw">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quick">
+<meta name="twitter:description" content="re">
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Muse',
+    sidebar: {"position":"right","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
+    fancybox: true,
+    motion: true
+  };
+</script>
+
+
+
+  <link rel="canonical" href=""/>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <title>Quick | C65mael's Blog</title>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-tw">
+
+  
+  
+
+  <div class="container sidebar-position-right page-post-detail ">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"> <div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">C65mael's Blog</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首頁
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
+            
+            關於
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            歸檔
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            標籤
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          <a href="javascript:;" class="popup-trigger">
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            檢索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  <div class="search-popup-overlay" style="display: none;"></div>
+<div class="popup search-popup local-search-popup" style="display: none;">
+  <input type="text" id="local-search-input" placeholder="Search...">
+  <div id="local-search-result"></div>
+  <span class="popup-btn-close">×</span>
+</div>
+
+<script>
+(function () {
+  var searchData = [];
+  var loaded = false;
+  var loading = false;
+
+  // Preload search.json on page load
+  function preloadSearch() {
+    if (loaded || loading) return;
+    loading = true;
+    $.ajax({
+      url: '/search.json',
+      dataType: 'json',
+      cache: true,
+      timeout: 10000
+    }).done(function (data) {
+      if (Array.isArray(data)) {
+        searchData = data;
+        loaded = true;
+      } else {
+        console.warn('search.json: unexpected format', data);
+      }
+    }).fail(function (xhr, status, err) {
+      console.error('search.json load failed:', status, err);
+    }).always(function () {
+      loading = false;
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+  }
+
+  function render(keywords) {
+    var box = $('#local-search-result');
+    if (!box.length) return;
+    box.empty();
+    if (!loaded) {
+      if (loading) {
+        box.append('<p class="search-result-empty">Loading...</p>');
+      } else {
+        preloadSearch();
+        box.append('<p class="search-result-empty">Loading...</p>');
+      }
+      return;
+    }
+    var matchCount = 0;
+    searchData.forEach(function (item) {
+      var title = String(item.title || '').trim();
+      var content = String(item.content || '').trim();
+      var url = item.url || '';
+      var isMatch = false;
+      for (var i = 0; i < keywords.length; i++) {
+        var kw = keywords[i];
+        if (!kw) continue;
+        if (title.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+        if (content.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+      }
+      if (isMatch) {
+        matchCount++;
+        var snippet = content ? content.substring(0, 200) : '';
+        var html = '<a href="' + escapeHtml(url) + '" class="search-result">';
+        html += '<p class="search-result-title">' + escapeHtml(title) + '</p>';
+        if (snippet) html += '<p class="search-result-content">' + escapeHtml(snippet) + '...</p>';
+        html += '</a>';
+        box.append(html);
+      }
+    });
+    if (matchCount === 0) {
+      box.append('<p class="search-result-empty">No results found</p>');
+    }
+  }
+
+  // Open popup
+  $(document).on('click', '.popup-trigger', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeIn(200);
+    $('.search-popup').fadeIn(200, function () {
+      $('#local-search-input').focus();
+    });
+    if (!loaded && !loading) preloadSearch();
+  });
+
+  // Close popup
+  $(document).on('click', '.popup-btn-close', function (e) {
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  $(document).on('click', '.search-popup-overlay', function () {
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  // ESC to close
+  $(document).on('keydown', function (e) {
+    if (e.keyCode === 27) {
+      $('.search-popup-overlay').fadeOut(200);
+      $('.search-popup').fadeOut(200);
+    }
+  });
+
+  // Search on input
+  $(document).on('input', '#local-search-input', function () {
+    var v = String($(this).val() || '').trim().toLowerCase();
+    if (!v) {
+      $('#local-search-result').empty();
+      return;
+    }
+    var keywords = v.split(/[\s\-]+/);
+    render(keywords);
+  });
+
+  // Preload when DOM is ready
+  $(document).ready(function () {
+    preloadSearch();
+  });
+})();
+</script>
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+<div id="posts" class="posts-expand">
+  
+  
+
+  
+
+  
+  
+  
+
+  <article class="post post-type- " itemscope itemtype="http://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="/quick/2026/06/04/Quick/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="C65mael">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="assets/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="C65mael's Blog">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">
+          
+          
+            Quick
+          
+        </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">發表於</span>
+              
+              <time title="創建於" itemprop="dateCreated datePublished" datetime="2026-06-04T08:00:00+08:00">
+                2026-06-04
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分類於</span>
+              
+              
+                
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/category/#/Quick" itemprop="url" rel="index">
+                    <span itemprop="name">Quick</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+
+          
+            
+                <div class="post-description">
+                    re
+                </div>
+            
+          
+
+        </div>
+      </header>
+    
+
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        
+  <h3 id="辅助插件">辅助插件</h3>
+
+<h6 id="本地组策略添加启动">本地组策略添加启动</h6>
+
+<p>首先说明，本地组策略是什么？它是<code class="language-plaintext highlighter-rouge">Windows</code>操作系统中的一个功能，它允许管理员控制和管理计算机操作系统、应用程序以及用户设置的工作环境。就是类似域控管理域下的机器一样，但是管理自己的。</p>
+
+<p>在本地组策略中，有一个策略叫”在用户登录时运行这些程序”（路径：用户配置 -&gt; 管理模板 -&gt; 系统 -&gt; 登录）。当管理员在这个策略中添加了程序路径后，<code class="language-plaintext highlighter-rouge">Windows</code>实际上是将这些路径写到了一个特定的注册表键值中。<code class="language-plaintext highlighter-rouge">Explorer.exe</code>在启动时会读取这个键值，并运行里面的程序。</p>
+
+<p>对应的注册表路径：</p>
+
+<ul>
+  <li>针对当前用户：<code class="language-plaintext highlighter-rouge">HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run</code></li>
+  <li>针对所有用户（全局机器级）：<code class="language-plaintext highlighter-rouge">HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run</code></li>
+</ul>
+
+
+      
+    </div>
+
+    <div>
+      
+        
+
+      
+    </div>
+
+    <footer class="post-footer">
+      
+
+      
+      
+        <div class="post-nav" id="post-nav-id">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/red/2026/06/04/Red/" rel="next" title="Red">
+                <i class="fa fa-chevron-left"></i> Red
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/fuzz/2026/06/04/Fuzz/" rel="prev" title="Fuzz">
+                Fuzz <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+      
+
+      
+    </footer>
+  </article>
+
+</div>
+
+
+          </div>
+        </div>
+        
+          
+
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-inner">
+
+      
+        
+        
+        
+
+
+
+
+
+
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目錄
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            本站概覽
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <img class="site-author-image" itemprop="image"
+               src="/assets/images/avatar.gif"
+               alt="C65mael" />
+          <p class="site-author-name" itemprop="name">C65mael</p>
+           
+              <p class="site-description motion-element" itemprop="description">Liberty🍊, Equality🗽, Fraternity🍄</p>
+          
+        </div>
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+              <a href="/archives/">
+                <span class="site-state-item-count">22</span>
+                <span class="site-state-item-name">文章</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/">
+                <span class="site-state-item-count">17</span>
+                <span class="site-state-item-name">分類</span>
+              </a>
+            </div>
+          
+
+          
+
+        </nav>
+
+        
+        
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+        </div>
+
+        
+        
+
+        
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+            
+            
+            
+
+
+
+
+
+
+
+
+            
+              <div class="post-toc-content">
+    <ol class=nav>
+      <li class="nav-item nav-level-3"> <a class="nav-link" href="#辅助插件"> <span class="nav-text">辅助插件</span> </a> <ol class="nav-child"> <li class="nav-item nav-level-6"> <a class="nav-link" href="#本地组策略添加启动"> <span class="nav-text">本地组策略添加启动</span> </a> </li> </ol> </li>
+    </ol>
+  </div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright" >
+  
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">C65mael</span>
+</div>
+
+
+<div class="powered-by">
+</div>
+
+
+</div>
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+   
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/assets/js/src/utils.js?v=5.1.1"></script>
+
+  <script type="text/javascript" src="/assets/js/src/motion.js?v=5.1.1"></script>
+
+
+
+  
+    <div class="search-popup-overlay" style="display: none;"></div>
+<div class="popup search-popup local-search-popup" style="display: none;">
+  <input type="text" id="local-search-input" placeholder="Search...">
+  <div id="local-search-result"></div>
+  <span class="popup-btn-close">×</span>
+</div>
+
+<script>
+(function () {
+  var searchData = [];
+  var loaded = false;
+  var loading = false;
+
+  // Preload search.json on page load
+  function preloadSearch() {
+    if (loaded || loading) return;
+    loading = true;
+    $.ajax({
+      url: '/search.json',
+      dataType: 'json',
+      cache: true,
+      timeout: 10000
+    }).done(function (data) {
+      if (Array.isArray(data)) {
+        searchData = data;
+        loaded = true;
+      } else {
+        console.warn('search.json: unexpected format', data);
+      }
+    }).fail(function (xhr, status, err) {
+      console.error('search.json load failed:', status, err);
+    }).always(function () {
+      loading = false;
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+  }
+
+  function render(keywords) {
+    var box = $('#local-search-result');
+    if (!box.length) return;
+    box.empty();
+    if (!loaded) {
+      if (loading) {
+        box.append('<p class="search-result-empty">Loading...</p>');
+      } else {
+        preloadSearch();
+        box.append('<p class="search-result-empty">Loading...</p>');
+      }
+      return;
+    }
+    var matchCount = 0;
+    searchData.forEach(function (item) {
+      var title = String(item.title || '').trim();
+      var content = String(item.content || '').trim();
+      var url = item.url || '';
+      var isMatch = false;
+      for (var i = 0; i < keywords.length; i++) {
+        var kw = keywords[i];
+        if (!kw) continue;
+        if (title.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+        if (content.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+      }
+      if (isMatch) {
+        matchCount++;
+        var snippet = content ? content.substring(0, 200) : '';
+        var html = '<a href="' + escapeHtml(url) + '" class="search-result">';
+        html += '<p class="search-result-title">' + escapeHtml(title) + '</p>';
+        if (snippet) html += '<p class="search-result-content">' + escapeHtml(snippet) + '...</p>';
+        html += '</a>';
+        box.append(html);
+      }
+    });
+    if (matchCount === 0) {
+      box.append('<p class="search-result-empty">No results found</p>');
+    }
+  }
+
+  // Open popup
+  $(document).on('click', '.popup-trigger', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeIn(200);
+    $('.search-popup').fadeIn(200, function () {
+      $('#local-search-input').focus();
+    });
+    if (!loaded && !loading) preloadSearch();
+  });
+
+  // Close popup
+  $(document).on('click', '.popup-btn-close', function (e) {
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  $(document).on('click', '.search-popup-overlay', function () {
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  // ESC to close
+  $(document).on('keydown', function (e) {
+    if (e.keyCode === 27) {
+      $('.search-popup-overlay').fadeOut(200);
+      $('.search-popup').fadeOut(200);
+    }
+  });
+
+  // Search on input
+  $(document).on('input', '#local-search-input', function () {
+    var v = String($(this).val() || '').trim().toLowerCase();
+    if (!v) {
+      $('#local-search-result').empty();
+      return;
+    }
+    var keywords = v.split(/[\s\-]+/);
+    render(keywords);
+  });
+
+  // Preload when DOM is ready
+  $(document).ready(function () {
+    preloadSearch();
+  });
+})();
+</script>
+  
+
+  
+  
+
+  <script type="text/javascript" src="/assets/js/src/scrollspy.js?v=5.1.1"></script>
+<script type="text/javascript" src="/assets/js/src/post-details.js?v=5.1.1"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/assets/js/src/bootstrap.js?v=5.1.1"></script>
+
+
+</body>
+</html>
+

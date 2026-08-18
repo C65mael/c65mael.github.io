@@ -1,10 +1,10 @@
 $highlight_theme : jekyll-config("highlight_theme");
 
 @if $highlight_theme == "normal" {
-  $highlight-deletion     : #fdd !global;
-  $highlight-addition     : #dfd !global;
+  $highlight-deletion     : #ffeef0 !global;
+  $highlight-addition     : #f0fff4 !global;
 }
 @else {
-  $highlight-deletion     : #008000 !global;
-  $highlight-addition     : #800000 !global;
+  $highlight-deletion     : rgba(248, 81, 73, 0.15) !global;
+  $highlight-addition     : rgba(63, 185, 80, 0.15) !global;
 }

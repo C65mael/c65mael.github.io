@@ -10,16 +10,16 @@
     margin: 0;
     padding: 3px;
   }
-  .post-category-list-link { color: $grey-dark; }
+  .post-category-list-link {
+    color: $grey-dark;
+    @include the-transition();
+    &:hover { color: $blue; }
+  }
 
   .post-description {
     font-size: 14px;
     margin-top: 2px;
   }
-}
-
-.post-wordcount {
-  display: inline-block;
 }
 
 .post-meta-divider {
@@ -42,8 +42,4 @@
   @include mobile() {
     display: none;
   }
-}
-
-.posts-expand .post-comments-count {
-  @include mobile() { display: none; }
 }

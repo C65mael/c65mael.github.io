@@ -16,6 +16,7 @@
     -webkit-transform: translateZ(0);
     transition-property: bottom;
     @include the-transition();
+    border-radius: 6px;
 
     @include mobile() {
       display: none;

@@ -1,1 +1,27 @@
-// Custom styles.
+// Custom styles for code block scrollbar
+pre::-webkit-scrollbar,
+.highlight pre::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+pre::-webkit-scrollbar-track,
+.highlight pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb,
+.highlight pre::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 5px;
+  border: 2px solid #161b22;
+
+  &:hover {
+    background: #484f58;
+  }
+}
+
+pre {
+  scrollbar-color: #30363d transparent;
+  scrollbar-width: thin;
+}

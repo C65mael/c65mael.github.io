@@ -13,19 +13,22 @@
   padding: 0 2px 5px 10px;
   text-align: left;
   list-style: none;
-  font-size: 14px;
+  font-size: 13px;
 
   & > ol { padding-left: 0; }
 
   a {
     @include the-transition();
-    transition-property: all;
-    color: $toc-link-color;
-    border-bottom-color: $toc-link-border-color;
+    transition-property: color;
+    color: $grey-dark;
+    border-bottom: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+    display: inline-block;
 
     &:hover {
-      color: $toc-link-hover-color;
-      border-bottom-color: $toc-link-hover-border-color;
+      color: $blue;
+      background: $gainsboro;
     }
   }
 }
@@ -47,13 +50,16 @@
 }
 
 .post-toc .nav .active > a {
-  color: $toc-link-active-color;
-  border-bottom-color: $toc-link-active-border-color;
+  color: $blue;
+  background: rgba(88, 166, 255, 0.1);
+  border-bottom-color: transparent;
 }
 
 .post-toc .nav .active-current > a {
-  color: $toc-link-active-current-color;
+  color: $blue;
+  background: rgba(88, 166, 255, 0.15);
+  border-bottom-color: transparent;
   &:hover {
-    color: $toc-link-active-current-border-color;
+    color: $blue;
   }
 }

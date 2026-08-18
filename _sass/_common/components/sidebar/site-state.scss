@@ -7,17 +7,23 @@
 
 .site-state-item {
   display: inline-block;
-  padding: 0 15px;
-  border-left: 1px solid $site-state-item-border-color;
+  padding: 0 10px;
+  border-left: none;
 
   &:first-child { border-left: none; }
 
-  a { border-bottom: none; }
+  a {
+    border-bottom: none;
+    color: $whitesmoke;
+    @include the-transition();
+
+    &:hover { color: $blue; }
+  }
 }
 .site-state-item-count {
   display: block;
   text-align: center;
-  color: $site-state-item-count-color;
+  color: $whitesmoke;
   font-weight: $font-weight-bold;
   font-size: $site-state-item-count-font-size;
 }

@@ -3,29 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 
 
-{% if site.pace %}
-  {% assign pace_css_uri = site.vendors._internal | append: '/pace/'| append: site.pace_theme | append: '.min.css?v=1.0.2' | relative_url %}
-  {% assign pace_js_uri = site.vendors._internal | append: '/pace/pace.min.js?v=1.0.2' | relative_url %}
-    {% if site.vendors.pace %}
-      {% assign pace_js_uri = site.vendors.pace %}
-    {% endif %}
-    {% if site.vendors.pace_css %}
-      {% assign pace_css_uri = site.vendors.pace_css %}
-    {% endif %}
-  <script src="{{ pace_js_uri }}"></script>
-  <link href="{{ pace_css_uri }}" rel="stylesheet">
-{% endif %}
-
-
-{% if site.han %}
-  {% assign Han_uri = site.vendors._internal | append: '/Han/dist/han.min.css?v=3.3' | relative_url %}
-  {% if site.vendors.Han %}
-    {% assign Han_uri = site.vendors.Han %}
-  {% endif %}
-  <link rel="stylesheet" media="all" href="{{ Han_uri }}">
-{% endif %}
-
-
 {% comment %} #238, Disable Baidu tranformation {% endcomment %}
 <meta http-equiv="Cache-Control" content="no-transform" />
 <meta http-equiv="Cache-Control" content="no-siteapp" />
@@ -112,18 +89,7 @@
     scheme: '{{ site.scheme }}',
     sidebar: {{ site.sidebar | jsonify }},
     fancybox: {{ site.fancybox }},
-    motion: {{ site.use_motion }},
-    duoshuo: {
-      userId: '{{ site.duoshuo_info.user_id | default: }}',
-      author: '{{ site.duoshuo_info.admin_nickname | default: __.author }}'
-    },
-    algolia: {
-      applicationID: '{{ site.algolia.applicationID }}',
-      apiKey: '{{ site.algolia.apiKey }}',
-      indexName: '{{ site.algolia.indexName }}',
-      hits: {{ site.algolia_search.hits | jsonify }},
-      labels: {{ site.algolia_search.labels | jsonify }}
-    }
+    motion: {{ site.use_motion }}
   };
 </script>
 

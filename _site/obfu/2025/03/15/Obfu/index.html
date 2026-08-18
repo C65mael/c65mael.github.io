@@ -1,0 +1,1698 @@
+
+<!doctype html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html class="theme-next muse use-motion" lang="zh-tw">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/assets/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/assets/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/assets/css/main.css?v=5.1.1" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="" />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="C65mael's Blog" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?v=5.1.1" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="description" content="VM">
+<meta name="keywords" content="C65mael, c65mael">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Obfu">
+<meta property="og:url" content="/obfu/2025/03/15/Obfu/">
+<meta property="og:site_name" content="C65mael&apos;s Blog">
+<meta property="og:description" content="VM">
+<meta property="og:locale" content="zh-tw">
+<meta property="og:image" content="https://c65mael.github.io/myassets-vm/vm1.png">
+<meta property="og:image" content="https://c65mael.github.io/myassets-vm/vm2.png">
+<meta property="og:image" content="https://c65mael.github.io/myassets-vm/vm3.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Obfu">
+<meta name="twitter:description" content="VM">
+<meta name="twitter:image" content="https://c65mael.github.io/myassets-vm/vm1.png">
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Muse',
+    sidebar: {"position":"right","display":"post","offset":12,"offset_float":0,"b2t":false,"scrollpercent":false},
+    fancybox: true,
+    motion: true
+  };
+</script>
+
+
+
+  <link rel="canonical" href=""/>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <title>Obfu | C65mael's Blog</title>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-tw">
+
+  
+  
+
+  <div class="container sidebar-position-right page-post-detail ">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"> <div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">C65mael's Blog</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首頁
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-user"></i> <br />
+            
+            關於
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            歸檔
+          </a>
+        </li>
+      
+        
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            標籤
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          <a href="javascript:;" class="popup-trigger">
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            檢索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  <div class="search-popup-overlay" style="display: none;"></div>
+<div class="popup search-popup local-search-popup" style="display: none;">
+  <input type="text" id="local-search-input" placeholder="Search...">
+  <div id="local-search-result"></div>
+  <span class="popup-btn-close">×</span>
+</div>
+
+<script>
+(function () {
+  var searchData = [];
+  var loaded = false;
+  var loading = false;
+
+  // Preload search.json on page load
+  function preloadSearch() {
+    if (loaded || loading) return;
+    loading = true;
+    $.ajax({
+      url: '/search.json',
+      dataType: 'json',
+      cache: true,
+      timeout: 10000
+    }).done(function (data) {
+      if (Array.isArray(data)) {
+        searchData = data;
+        loaded = true;
+      } else {
+        console.warn('search.json: unexpected format', data);
+      }
+    }).fail(function (xhr, status, err) {
+      console.error('search.json load failed:', status, err);
+    }).always(function () {
+      loading = false;
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+  }
+
+  function render(keywords) {
+    var box = $('#local-search-result');
+    if (!box.length) return;
+    box.empty();
+    if (!loaded) {
+      if (loading) {
+        box.append('<p class="search-result-empty">Loading...</p>');
+      } else {
+        preloadSearch();
+        box.append('<p class="search-result-empty">Loading...</p>');
+      }
+      return;
+    }
+    var matchCount = 0;
+    searchData.forEach(function (item) {
+      var title = String(item.title || '').trim();
+      var content = String(item.content || '').trim();
+      var url = item.url || '';
+      var isMatch = false;
+      for (var i = 0; i < keywords.length; i++) {
+        var kw = keywords[i];
+        if (!kw) continue;
+        if (title.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+        if (content.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+      }
+      if (isMatch) {
+        matchCount++;
+        var snippet = content ? content.substring(0, 200) : '';
+        var html = '<a href="' + escapeHtml(url) + '" class="search-result">';
+        html += '<p class="search-result-title">' + escapeHtml(title) + '</p>';
+        if (snippet) html += '<p class="search-result-content">' + escapeHtml(snippet) + '...</p>';
+        html += '</a>';
+        box.append(html);
+      }
+    });
+    if (matchCount === 0) {
+      box.append('<p class="search-result-empty">No results found</p>');
+    }
+  }
+
+  // Open popup
+  $(document).on('click', '.popup-trigger', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeIn(200);
+    $('.search-popup').fadeIn(200, function () {
+      $('#local-search-input').focus();
+    });
+    if (!loaded && !loading) preloadSearch();
+  });
+
+  // Close popup
+  $(document).on('click', '.popup-btn-close', function (e) {
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  $(document).on('click', '.search-popup-overlay', function () {
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  // ESC to close
+  $(document).on('keydown', function (e) {
+    if (e.keyCode === 27) {
+      $('.search-popup-overlay').fadeOut(200);
+      $('.search-popup').fadeOut(200);
+    }
+  });
+
+  // Search on input
+  $(document).on('input', '#local-search-input', function () {
+    var v = String($(this).val() || '').trim().toLowerCase();
+    if (!v) {
+      $('#local-search-result').empty();
+      return;
+    }
+    var keywords = v.split(/[\s\-]+/);
+    render(keywords);
+  });
+
+  // Preload when DOM is ready
+  $(document).ready(function () {
+    preloadSearch();
+  });
+})();
+</script>
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+<div id="posts" class="posts-expand">
+  
+  
+
+  
+
+  
+  
+  
+
+  <article class="post post-type- " itemscope itemtype="http://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="/obfu/2025/03/15/Obfu/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="C65mael">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="assets/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="C65mael's Blog">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">
+          
+          
+            Obfu
+          
+        </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">發表於</span>
+              
+              <time title="創建於" itemprop="dateCreated datePublished" datetime="2025-03-15T08:00:00+08:00">
+                2025-03-15
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分類於</span>
+              
+              
+                
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/category/#/Obfu" itemprop="url" rel="index">
+                    <span itemprop="name">Obfu</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+
+          
+            
+                <div class="post-description">
+                    VM
+                </div>
+            
+          
+
+        </div>
+      </header>
+    
+
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        
+  <h3 id="vm">VM</h3>
+
+<h6 id="代码块与变异">代码块与变异</h6>
+
+<ul>
+  <li>
+    <p>代码块定义：由程序执行流程中发生跳转的指令作为分隔线划分出来的代码内容，代码块不等于函数块，因为函数块具有一定的格式。（<code class="language-plaintext highlighter-rouge">vm</code>中分隔代码块的分隔线是变异）</p>
+
+    <p>循环代码块（<code class="language-plaintext highlighter-rouge">vm</code>指令）：是虚拟机分配任务的一种处理程序。</p>
+  </li>
+  <li>
+    <p>代码变异：改变代码的执行顺序但是逻辑是不变的，就是改变了位置</p>
+
+    <p><code class="language-plaintext highlighter-rouge">jmp xxx</code>属性：不影响标志位、重定位、栈</p>
+
+    <p>简单的代码通过加<code class="language-plaintext highlighter-rouge">jmp</code>的方式使流程变复杂了：</p>
+
+    <pre><code class="language-mermaid">graph TB
+    A[L1:\nmov eax,eax\nadd eax,ecx\njmp L2]
+    B[L3:\npop esp\nretf]
+    C[push ebp\npush ecx\njmp L1]
+    D[L2:\nadd ecx,eax\npop ebp\njmp L3]
+    A ~~~ B ~~~ C ~~~ D
+    A --&gt; D
+    C --&gt; A
+    D --&gt; B
+</code></pre>
+
+    <p>处理指令大致流程如下：</p>
+
+    <pre><code class="language-mermaid">graph TB
+    A[vcpu循环结构 代码执行]
+    B[读取v指令]
+    C[vADD]
+      
+    A --&gt; B
+    B --&gt; A
+    A --&gt; C
+    C --&gt; A
+</code></pre>
+  </li>
+</ul>
+
+<h6 id="函数调用流程">函数调用流程</h6>
+
+<p><img src="https://c65mael.github.io/myassets-vm/vm1.png" alt="image" style="zoom:80%;" /></p>
+
+<ul>
+  <li>退出虚拟机寄存器保持一致，恢复到原<code class="language-plaintext highlighter-rouge">x86CPU</code>或<code class="language-plaintext highlighter-rouge">x64CPU</code>。<code class="language-plaintext highlighter-rouge">eflag</code>也是。</li>
+  <li>特点：
+    <ol>
+      <li>虚拟化一个函数，调用函数肯定会退出虚拟机（或者把调用的<code class="language-plaintext highlighter-rouge">API</code>也给<code class="language-plaintext highlighter-rouge">VM</code>了）</li>
+      <li>虚拟机执行到一个函数时，指令也随之结束</li>
+      <li>函数调用与退出的时候会重新进入虚拟机</li>
+      <li>遇到无法模拟的指令则会退出虚拟机，执行完无法模拟的指令后重新进入虚拟机</li>
+    </ol>
+  </li>
+</ul>
+
+<h6 id="流程结构">流程结构</h6>
+
+<p>虚拟机流程结构大致如下：</p>
+
+<p><img src="https://c65mael.github.io/myassets-vm/vm2.png" alt="image" style="zoom:80%;" /></p>
+
+<h6 id="参数转移">参数转移</h6>
+
+<ul>
+  <li>
+    <p>应该是<code class="language-plaintext highlighter-rouge">VM</code>两个不同的函数后如果参数（细节）相同，那么就会将这两个函数变成一个函数进行无缝执行。</p>
+
+    <p>流程大致如下：</p>
+
+    <p><img src="https://c65mael.github.io/myassets-vm/vm3.png" alt="image" /></p>
+  </li>
+  <li>
+    <p>当程序无缝执行后（比如上图）是无法捕捉到<code class="language-plaintext highlighter-rouge">vfunc2</code>的特征的，只能捕捉的就是<code class="language-plaintext highlighter-rouge">vfunctotal</code>执行后的返回值等属性。</p>
+  </li>
+  <li>
+    <p>之前说过<code class="language-plaintext highlighter-rouge">虚拟化一个函数，调用函数肯定会退出虚拟机</code>，但是无缝执行中的函数调用不会退出虚拟机。</p>
+  </li>
+</ul>
+
+<h6 id="合流">合流</h6>
+
+<h6 id="代码漂移">代码漂移</h6>
+
+<ul>
+  <li></li>
+</ul>
+
+<h6 id="栈机">栈机</h6>
+
+<ul>
+  <li>
+    <p>栈机指的是一种计算机体系结构，在这种体系结构中，大部分操作都依赖于一个操作数栈来完成。</p>
+  </li>
+  <li>
+    <p>不同解释：</p>
+
+    <ul>
+      <li>
+        <p>正常我们遇到的大多数是寄存器机，用寄存器传递参数，比如两个数字相加：</p>
+
+        <pre><code class="language-asm">mov eax, 0x1145
+mov ebx, 0x14    ;之后取值就直接使用寄存器取值了
+add eax, ebx
+</code></pre>
+      </li>
+      <li>
+        <p>栈机则是通过栈传参数（与<code class="language-plaintext highlighter-rouge">pwn</code>的<code class="language-plaintext highlighter-rouge">ROP</code>传参有点类似）</p>
+
+        <pre><code class="language-asm">push 0x1145
+push 0x14    ;取值可以通过esp加偏移取值，操作性更强
+mov eax,[esp+4]
+add eax,[esp]
+pop ebx    ;平栈
+pop ebx
+</code></pre>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h6 id="堆机">堆机</h6>
+
+<ul>
+  <li>
+    <p>堆的特点：</p>
+
+    <ol>
+      <li>地址不固定（可能需要处理重定位）</li>
+      <li>需要动态分配（<code class="language-plaintext highlighter-rouge">alloc</code>）</li>
+    </ol>
+  </li>
+  <li>
+    <p>实现如下：</p>
+
+    <pre><code class="language-mermaid">graph TB
+    A[进入虚拟机]
+    B[进入栈模式架构的虚拟机（栈机）]
+    C[栈模式架构分配一定空间（GetModuleHandle（））]
+    D[经过重定位处理的shellcode写入堆]
+    E[vEIP转移]
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+</code></pre>
+  </li>
+  <li>
+    <p>可以动态修复地址：</p>
+
+    <pre><code class="language-asm">call Lab1
+  
+Lab1：
+pop eax
+;eax为call的下一行的地址，可以算出重定位地址
+</code></pre>
+  </li>
+</ul>
+
+<h6 id="opcode">opcode</h6>
+
+<p>参考代码如下，实现弹两个信息框：</p>
+
+<pre><code class="language-asm">.386
+option casemap:none
+.model flat,stdcall
+
+include user32.inc
+includelib user32.lib
+
+
+.data
+
+	g_MessageBoxMy db 00,00,00,00,00,\
+					00,00,00,00,00,\
+					00,00,00,00,00,\
+					00,00,00,00,00,
+					00
+					g_offsetMessage dd 00
+					db 01
+
+.data
+	g_handletable dd offset vPush,offset vCall
+	g_dispatchFun dd ?
+
+.code
+
+vPush proc
+
+	mov eax,dword ptr [esi]
+	push eax
+	add esi,4
+	jmp g_dispatchFun
+
+vPush endp
+
+vCall proc
+
+	mov eax,dword ptr [esp]
+	add esp,4
+	push offset vEntry
+	jmp eax
+	jmp g_dispatchFun
+
+vCall endp
+
+vEntry proc
+
+	ret
+
+vEntry endp
+
+Main proc uses esi
+
+	mov g_offsetMessage,OFFSET MessageBoxA
+	mov g_dispatchFun,LOOP_OPCODE
+	
+	mov esi,offset g_MessageBoxMy
+	LOOP_OPCODE:
+	movzx edx,byte ptr [esi]
+	inc esi
+
+	jmp dword ptr [g_handletable + edx * 4]
+
+	ret
+
+Main endp
+
+end Main
+</code></pre>
+
+<p>大概逻辑如下：</p>
+
+<ol>
+  <li>首先获取<code class="language-plaintext highlighter-rouge">opcode</code>的第一位，判断是什么虚拟指令</li>
+  <li>如果是<code class="language-plaintext highlighter-rouge">00</code>，则为<code class="language-plaintext highlighter-rouge">vPush</code>，则进入<code class="language-plaintext highlighter-rouge">vPush</code>进行处理</li>
+  <li>在<code class="language-plaintext highlighter-rouge">vPush</code>里面会将<code class="language-plaintext highlighter-rouge">4</code>字节压入栈中，然后将<code class="language-plaintext highlighter-rouge">opcode</code>加<code class="language-plaintext highlighter-rouge">4</code>。如此循环直到压入<code class="language-plaintext highlighter-rouge">g_offsetMessage</code>就是<code class="language-plaintext highlighter-rouge">MessageBoxA</code>的地址。</li>
+  <li>之后取出<code class="language-plaintext highlighter-rouge">01</code>，为<code class="language-plaintext highlighter-rouge">vCall</code>（<code class="language-plaintext highlighter-rouge">edx=1</code>，跳转到<code class="language-plaintext highlighter-rouge">g_handletable</code>的第二个），进入<code class="language-plaintext highlighter-rouge">vCall</code>进行处理</li>
+  <li>在<code class="language-plaintext highlighter-rouge">vCall</code>里面会取出<code class="language-plaintext highlighter-rouge">esp</code>位置的值，将栈降低<code class="language-plaintext highlighter-rouge">4</code>字节（相当于<code class="language-plaintext highlighter-rouge">Push eax</code>），之后压入返回地址<code class="language-plaintext highlighter-rouge">vEntry</code>，就跳到<code class="language-plaintext highlighter-rouge">eax</code>执行<code class="language-plaintext highlighter-rouge">MessageBoxA</code>。</li>
+</ol>
+
+<h6 id="代码变形">代码变形</h6>
+
+<ul>
+  <li>一条指令可能由多条指令组合，每次编译都不同</li>
+  <li>可以实现一堆等价的汇编代码构成一个库，然后通过随机数去替换原理的汇编代码，达到变形</li>
+</ul>
+
+<h6 id="膨胀">膨胀</h6>
+
+<ul>
+  <li>
+    <p>将一行汇编指令等价的变（替换）为多行汇编指令，增大代码量</p>
+  </li>
+  <li>
+    <p>自膨胀需要一定的媒介（比如栈）</p>
+
+    <pre><code class="language-asm">mov eax, ecx
+  
+  
+膨胀0：
+push ecx
+pop eax
+  
+  
+膨胀1：
+sub esp, 4
+mov [esp], ecx
+  
+mov eax, [esp]
+add esp, 4
+  
+  
+膨胀2：
+mov ebx, 2
+shl ebx, 1
+sub esp, ebx
+  
+lea edi, [esp]
+mov edx, ecx
+mov [edi], edx
+  
+lea edi, [esp]
+mov edx, [edi]
+mov eax, edx
+  
+mov ebx, 8
+shr ebx, 1
+add esp, ebx
+</code></pre>
+  </li>
+  <li>
+    <p>保证：</p>
+
+    <ul>
+      <li>保证寄存器、标志位、栈不被影响</li>
+      <li>保证异常的顺序正常</li>
+      <li>自膨胀过程中优先使用寄存器膨胀（因为寄存器的效率大于栈）</li>
+    </ul>
+  </li>
+</ul>
+
+<h6 id="分发">分发</h6>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">vmp2.x</code>的流程分发为<code class="language-plaintext highlighter-rouge">vm_dispatch</code></p>
+
+    <p><code class="language-plaintext highlighter-rouge">vmp3.x</code>的流程方法为<code class="language-plaintext highlighter-rouge">vm_handle</code>，也就是只有执行了上一个<code class="language-plaintext highlighter-rouge">handle</code>才会确定并执行下一个<code class="language-plaintext highlighter-rouge">handle</code></p>
+  </li>
+</ul>
+
+<h6 id="万用门">万用门</h6>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">vmp2.x</code>：<code class="language-plaintext highlighter-rouge">nor</code></p>
+
+    <p><code class="language-plaintext highlighter-rouge">vmp3.x</code>：<code class="language-plaintext highlighter-rouge">nor</code>（或非门），<code class="language-plaintext highlighter-rouge">nand</code>（与非门）</p>
+  </li>
+  <li>
+    <p>与非门：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//根据德摩根律推导</span>
+<span class="n">not</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">=</span> <span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="n">and</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nand</span><span class="p">(</span><span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">),</span><span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+<span class="n">or</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nand</span><span class="p">(</span><span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">a</span><span class="p">),</span><span class="n">nand</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+<span class="n">xor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nand</span><span class="p">(</span><span class="n">nand</span><span class="p">(</span><span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">a</span><span class="p">),</span><span class="n">b</span><span class="p">),</span><span class="n">nand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">nand</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">b</span><span class="p">)))</span>
+      
+<span class="n">nand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> <span class="o">=</span> <span class="o">!</span><span class="p">(</span><span class="mi">1</span> <span class="o">&amp;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">nand</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="o">!</span><span class="p">(</span><span class="mi">1</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>或非门：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//根据德摩根律推导</span>
+<span class="n">not</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">=</span> <span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="n">and</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nor</span><span class="p">(</span><span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">a</span><span class="p">),</span><span class="n">nor</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+<span class="n">or</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nor</span><span class="p">(</span><span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">),</span><span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+<span class="n">xor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="n">nor</span><span class="p">(</span><span class="n">nor</span><span class="p">(</span><span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">a</span><span class="p">),</span><span class="n">nor</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">b</span><span class="p">)),</span><span class="n">nor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="llvm">LLVM</h3>
+
+<h6 id="编译llvm-clang">编译llvm clang</h6>
+
+<ol>
+  <li>
+    <p>首先去<code class="language-plaintext highlighter-rouge">GitHub</code>官网下载<code class="language-plaintext highlighter-rouge">llvm</code>源码，我们需要下载类似<code class="language-plaintext highlighter-rouge">llvm-project-xx.x.x.src.tar.xz</code>的文件。注意下载的版本最好和你要使用的<code class="language-plaintext highlighter-rouge">VS</code>中的<code class="language-plaintext highlighter-rouge">clang</code>版本一致，这样好兼容。</p>
+  </li>
+  <li>
+    <p>命令行进入目录后在根目录新建名为<code class="language-plaintext highlighter-rouge">build</code>的文件夹。（与<code class="language-plaintext highlighter-rouge">.github</code>等目录同级）</p>
+  </li>
+  <li>
+    <p>进入<code class="language-plaintext highlighter-rouge">build</code>目录后，我喜欢使用<code class="language-plaintext highlighter-rouge">Ninja</code>进行编译，因为不用图形化界面，更快一点，执行以下指令（我是在<code class="language-plaintext highlighter-rouge">VS</code>的<code class="language-plaintext highlighter-rouge">x64 Native Tools Command Prompt for VS</code>中）：</p>
+
+    <div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cmake -G <span class="s2">"Ninja"</span> -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=<span class="s2">"clang"</span> -DLLVM_TARGETS_TO_BUILD=<span class="s2">"x86"</span> -DLLVM_BUILD_TOOLS=OFF -DLLVM_INCLUDE_UTILS=OFF -DLLVM_INCLUDE_TESTS=OFF -DLLVMINCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF ..\llvm
+</code></pre></div>    </div>
+
+    <p>我会关闭一些不必要的组件，以加快之后的编译速度。</p>
+  </li>
+  <li>
+    <p>之后执行：</p>
+
+    <div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja clang
+</code></pre></div>    </div>
+
+    <p>我只编译<code class="language-plaintext highlighter-rouge">clang</code>。</p>
+  </li>
+  <li>
+    <p>之后经过漫长的等待，在<code class="language-plaintext highlighter-rouge">build\bin</code>目录下就可以看到<code class="language-plaintext highlighter-rouge">clang</code>了。</p>
+  </li>
+</ol>
+
+<h6 id="自定义llvm-ir-pass">自定义llvm IR Pass</h6>
+
+<ol>
+  <li>
+    <p>创建头文件</p>
+
+    <p>为了让<code class="language-plaintext highlighter-rouge">LLVM</code>的<code class="language-plaintext highlighter-rouge">PassBuilder</code>等部分可以使用我的Pass，头文件必须放在公共包含目录中。</p>
+
+    <p><strong>路径</strong>：<code class="language-plaintext highlighter-rouge">llvm/include/llvm/Transfroms/TestPass/TestPass.h</code>（这里推荐创建一个文件夹（<code class="language-plaintext highlighter-rouge">TestPass</code>），避免成为屎山）</p>
+
+    <p>比如：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#ifndef LLVM_TESTPASS_H
+#define LLVM_TESTPASS_H
+</span>   
+<span class="cp">#include</span> <span class="cpf">"llvm/IR/PassManager.h"</span><span class="cp">
+</span>   
+<span class="k">namespace</span> <span class="n">llvm</span> <span class="p">{</span>
+    <span class="k">class</span> <span class="nc">TestPass</span> <span class="o">:</span> <span class="k">public</span> <span class="n">PassInfoMixin</span><span class="o">&lt;</span><span class="n">TestPass</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="nl">public:</span>
+           
+        <span class="n">PreservedAnalyses</span> <span class="n">run</span><span class="p">(</span><span class="n">Function</span> <span class="o">&amp;</span><span class="n">F</span><span class="p">,</span> <span class="n">FunctionAnalysisManager</span> <span class="o">&amp;</span><span class="n">AM</span><span class="p">);</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+   
+<span class="cp">#endif
+</span></code></pre></div>    </div>
+  </li>
+  <li>
+    <p>创建源文件</p>
+
+    <p>这是<code class="language-plaintext highlighter-rouge">Pass</code>具体的实现逻辑。</p>
+
+    <p><strong>路径</strong>：<code class="language-plaintext highlighter-rouge">llvm/lib/Transforms/TestPass/TestPass.cpp</code>（还是推荐创建一个文件夹）</p>
+
+    <p>比如：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#include</span> <span class="cpf">"llvm/Transforms/TestPass/TestPass.h"</span><span class="cp">
+#include</span> <span class="cpf">"llvm/Support/raw_ostream.h"</span><span class="cp">
+</span>   
+<span class="k">using</span> <span class="k">namespace</span> <span class="n">llvm</span><span class="p">;</span>
+   
+<span class="n">PreservedAnalyses</span> <span class="n">TestPass</span><span class="o">::</span><span class="n">run</span><span class="p">(</span><span class="n">Function</span> <span class="o">&amp;</span><span class="n">F</span><span class="p">,</span> <span class="n">FunctionAnalysisManager</span> <span class="o">&amp;</span><span class="n">AM</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">err</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s">"[Done]: "</span> <span class="o">&lt;&lt;</span> <span class="n">F</span><span class="p">.</span><span class="n">getName</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+       
+    <span class="k">return</span> <span class="n">PreservedAnalyses</span><span class="o">::</span><span class="n">all</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <h6 id="创建cmake配置文件">创建CMake配置文件</h6>
+
+    <p>让编译器知道有这个新<code class="language-plaintext highlighter-rouge">Pass</code>。</p>
+
+    <p><strong>路径</strong>：<code class="language-plaintext highlighter-rouge">llvm/lib/Transforms/TestPass/CMakeLists.txt</code></p>
+
+    <p>比如：</p>
+
+    <div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">add_llvm_component_library</span><span class="p">(</span>
+	TestPass.cpp
+   	
+	LINK_COMPONENTS
+	Core
+	Support
+<span class="p">)</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>挂载到父级<code class="language-plaintext highlighter-rouge">CMake</code></p>
+
+    <p>修改<code class="language-plaintext highlighter-rouge">llvm/lib/Transforms/CMakeLists.txt</code>（也就是上一级目录的文件），在文件末尾添加一行：</p>
+
+    <div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">add_subdirectory</span><span class="p">(</span>TestPass<span class="p">)</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>注册<code class="language-plaintext highlighter-rouge">Pass</code></p>
+
+    <p>现在代码写好了，但是前端不知道它，我们需要修改两个文件。</p>
+
+    <ul>
+      <li>
+        <p>修改<code class="language-plaintext highlighter-rouge">PassRegistry.def</code></p>
+
+        <p>这个文件定义了<code class="language-plaintext highlighter-rouge">Pass</code>名称到类的映射，可以使用命令行调用对应的<code class="language-plaintext highlighter-rouge">Pass</code></p>
+
+        <p><strong>路径</strong>：<code class="language-plaintext highlighter-rouge">llvm/lib/Passes/PassRegistry.def</code></p>
+
+        <p>在<code class="language-plaintext highlighter-rouge">FUNCTION_PASS</code>中插入函数<code class="language-plaintext highlighter-rouge">Pass</code>，在<code class="language-plaintext highlighter-rouge">MODULE_PASS</code>中插入模块<code class="language-plaintext highlighter-rouge">Pass</code>，比如：</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">MODULE_PASS</span><span class="p">(</span><span class="s">"Test"</span><span class="p">,</span> <span class="n">TestPass</span><span class="p">())</span>
+     
+<span class="n">FUNCTION_PASS</span><span class="p">(</span><span class="s">"Test"</span><span class="p">,</span> <span class="n">TestPass</span><span class="p">())</span> <span class="c1">//这里面我们是函数Pass</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>修改<code class="language-plaintext highlighter-rouge">PassBuilder.cpp</code></p>
+
+        <p>我们需要包含自己的头文件，不然构造函数找不到定义。</p>
+
+        <p><strong>路径</strong>：<code class="language-plaintext highlighter-rouge">llvm/lib/Passes/PassBuilder.cpp</code></p>
+
+        <p>比如：</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#include</span> <span class="cpf">"llvm/Transforms/TestPass/TestPass.h"</span><span class="cp">
+</span></code></pre></div>        </div>
+
+        <p>然后添加命令行支持：</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">enum</span> <span class="n">TestType</span> <span class="p">{</span>
+	<span class="n">PASS_TEST</span>
+<span class="p">};</span>
+     
+<span class="k">static</span> <span class="n">cl</span><span class="o">:</span><span class="n">opt</span><span class="o">&lt;</span><span class="n">TestType</span><span class="o">&gt;</span> <span class="n">TestPassList</span><span class="p">(</span>
+	<span class="s">"Test"</span><span class="p">,</span>
+	<span class="n">cl</span><span class="o">::</span><span class="n">desc</span><span class="p">(</span><span class="s">"Test"</span><span class="p">),</span>
+	<span class="n">cl</span><span class="o">::</span><span class="n">values</span><span class="p">(</span>
+		<span class="n">clEnumValN</span><span class="p">(</span><span class="n">PASS_TEST</span><span class="p">,</span> <span class="s">"Test"</span><span class="p">,</span> <span class="s">"Test"</span><span class="p">);</span>
+	<span class="p">),</span>
+	<span class="n">cl</span><span class="p">.</span><span class="n">CommaSeparated</span>
+<span class="p">);</span>
+</code></pre></div>        </div>
+
+        <p>之后在<code class="language-plaintext highlighter-rouge">PassBuilder()</code>中添加回调（在<code class="language-plaintext highlighter-rouge">#include "llvm/Passes/MachinePassRegistry.def"</code>下方）：</p>
+
+        <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">this</span><span class="o">-&gt;</span><span class="n">registerOptimizerLastEPCallback</span><span class="p">(</span>
+	<span class="p">[](</span><span class="n">ModulePassManager</span> <span class="o">&amp;</span><span class="n">MPM</span><span class="p">,</span> <span class="n">OptimizationLevel</span> <span class="n">Level</span><span class="p">,</span> <span class="n">ThinOrFullLTOPhase</span> <span class="n">Phase</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">Level</span> <span class="o">==</span> <span class="n">OptimizationLevel</span><span class="o">::</span><span class="n">O0</span> <span class="o">&amp;&amp;</span> <span class="n">TestPassList</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span> <span class="k">return</span><span class="p">;</span>
+             
+        <span class="k">for</span> <span class="p">(</span><span class="k">const</span> <span class="k">auto</span> <span class="o">&amp;</span><span class="n">PassType</span> <span class="o">:</span> <span class="n">TestPassList</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">switch</span> <span class="p">(</span><span class="n">PassType</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">case</span> <span class="n">PASS_TEST</span><span class="p">:</span>
+                    <span class="n">FunctionPassManager</span> <span class="n">FPM</span><span class="p">;</span>
+                    <span class="n">FPM</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">TestPass</span><span class="p">());</span>
+                    <span class="n">MPM</span><span class="p">.</span><span class="n">addPass</span><span class="p">(</span><span class="n">createModuleToFunctionPassAdaptor</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">FPM</span><span class="p">)));</span>
+                    <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">);</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>重新编译</p>
+
+    <p>现在只用回到<code class="language-plaintext highlighter-rouge">build</code>目录，然后：</p>
+
+    <div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja clang
+</code></pre></div>    </div>
+
+    <p>即可，因为<code class="language-plaintext highlighter-rouge">Ninja</code>十分智能，它只会重新编译已经修改的文件，所以速度会很快。</p>
+  </li>
+  <li>之后测试即可</li>
+</ol>
+
+<h6 id="自定义machinefunction-pass">自定义MachineFunction Pass</h6>
+
+<ol>
+  <li>
+    <p>首先找到<code class="language-plaintext highlighter-rouge">X86</code>目标代码的位置：<code class="language-plaintext highlighter-rouge">llvm/lib/Target/X86</code></p>
+  </li>
+  <li>
+    <p>在这个目录下创建一个文件，比如：<code class="language-plaintext highlighter-rouge">X86Test.cpp</code>，里面编写自己的<code class="language-plaintext highlighter-rouge">MachineFunctionPass</code></p>
+  </li>
+  <li>
+    <p>修改<code class="language-plaintext highlighter-rouge">CMakeLists.txt</code>，路径为：<code class="language-plaintext highlighter-rouge">llvm/lib/Target/X86/CMakeLists.txt</code>，在这里面添加我们刚才创建的文件：</p>
+
+    <div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">add_llvm_target</span><span class="p">(</span>X86CodeGen
+	<span class="c1">#……</span>
+	X86MCInstLower.cpp
+	X86MachineFunctionInfo.cpp
+	X86Test.cpp    <span class="c1">#&lt;----</span>
+	X86MacroFusion.cpp
+	<span class="c1">#……</span>
+<span class="p">)</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>需要声明里面的<code class="language-plaintext highlighter-rouge">Pass</code>函数，路径：<code class="language-plaintext highlighter-rouge">llvm/lib/Target/X86/X86.h</code>，在文件末尾的<code class="language-plaintext highlighter-rouge">namespace llvm</code>内添加声明：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="n">llvm</span> <span class="p">{</span>
+	<span class="c1">//……</span>
+	<span class="n">FunctionPass</span> <span class="o">*</span><span class="n">creatX86TestPass</span><span class="p">();</span>
+	<span class="c1">//……</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>需要将<code class="language-plaintext highlighter-rouge">llvm</code>生成代码的最后阶段调用这个<code class="language-plaintext highlighter-rouge">Pass</code>，路径：<code class="language-plaintext highlighter-rouge">llvm/lib/Target/X86/X86TargetMachine.cpp</code>，找到X86PassConfig类，在<code class="language-plaintext highlighter-rouge">addPreEmitPass</code>方法中添加它。这个阶段是指令已经生成，寄存器已经分配，但是输出为汇编之前：</p>
+
+    <div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">static</span> <span class="n">cl</span><span class="o">::</span><span class="n">opt</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span> <span class="n">EnableTest</span><span class="p">(</span><span class="s">"X86-Test"</span><span class="p">,</span> <span class="n">cl</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="nb">false</span><span class="p">),</span> <span class="n">cl</span><span class="o">::</span><span class="n">desc</span><span class="p">(</span><span class="s">"Test"</span><span class="p">),</span> <span class="n">cl</span><span class="o">::</span><span class="n">Hidden</span><span class="p">);</span>
+   
+<span class="kt">void</span> <span class="n">X86PassConfig</span><span class="o">::</span><span class="n">addPreEmitPass</span><span class="p">(){</span>
+	<span class="c1">//……</span>
+	<span class="k">if</span> <span class="p">(</span><span class="n">getOptLevel</span><span class="p">()</span> <span class="o">!=</span> <span class="n">CodeGenOpt</span><span class="o">::</span><span class="n">None</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">addPass</span><span class="p">(</span><span class="n">createX86PadShortFunction</span><span class="p">());</span>
+        <span class="n">addPass</span><span class="p">(</span><span class="n">createX86FixupLEAs</span><span class="p">());</span>
+    <span class="p">}</span>
+       
+       
+    <span class="k">if</span> <span class="p">(</span><span class="n">EnableTest</span><span class="p">)</span>                     <span class="c1">//&lt;----</span>
+    <span class="p">{</span>                                   <span class="c1">//&lt;----</span>
+    	<span class="n">addPass</span><span class="p">(</span><span class="n">creatX86TestPass</span><span class="p">());</span>    <span class="c1">//&lt;----</span>
+    <span class="p">}</span>                                   <span class="c1">//&lt;----</span>
+   
+           
+    <span class="n">addPass</span><span class="p">(</span><span class="n">createX86IndirectBranchTrackingPass</span><span class="p">());</span>
+       
+    <span class="c1">//……</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+
+    <p>确保在<code class="language-plaintext highlighter-rouge">Emission</code>之前完成替换。</p>
+  </li>
+  <li>
+    <p>现在回到<code class="language-plaintext highlighter-rouge">build</code>目录，然后：</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ninja clang
+</code></pre></div>    </div>
+
+    <p>即可。</p>
+  </li>
+</ol>
+
+<h6 id="自定义寄存器分配顺序">自定义寄存器分配顺序</h6>
+
+<p><strong>修改 <code class="language-plaintext highlighter-rouge">llvm/lib/CodeGen/RegAllocGreedy.cpp</code></strong></p>
+
+<p><strong>位置 1：文件顶部，添加头文件和命令行选项</strong></p>
+
+<p>找到现有的 <code class="language-plaintext highlighter-rouge">#include</code> 区域末尾和 <code class="language-plaintext highlighter-rouge">cl::opt</code> 区域，添加：</p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 在 #include 区域添加</span>
+<span class="cp">#include</span> <span class="cpf">&lt;random&gt;</span><span class="cp">
+#include</span> <span class="cpf">&lt;chrono&gt;</span><span class="cp">
+#include</span> <span class="cpf">&lt;algorithm&gt;</span><span class="cp">
+</span>
+<span class="c1">// 在现有的 cl::opt 区域后面添加</span>
+<span class="k">static</span> <span class="n">cl</span><span class="o">::</span><span class="n">opt</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span> <span class="n">ObfShuffle</span><span class="p">(</span>
+    <span class="s">"regalloc-shuffle"</span><span class="p">,</span>
+    <span class="n">cl</span><span class="o">::</span><span class="n">desc</span><span class="p">(</span><span class="s">"Randomize physical register allocation order"</span><span class="p">),</span>
+    <span class="n">cl</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="nb">false</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p><strong>位置 2：找到 <code class="language-plaintext highlighter-rouge">tryAssign</code> 函数并修改</strong></p>
+
+<p>函数大致长这样：</p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">MCRegister</span> <span class="n">RAGreedy</span><span class="o">::</span><span class="n">tryAssign</span><span class="p">(</span><span class="k">const</span> <span class="n">LiveInterval</span> <span class="o">&amp;</span><span class="n">VirtReg</span><span class="p">,</span>
+                               <span class="n">AllocationOrder</span> <span class="o">&amp;</span><span class="n">Order</span><span class="p">,</span>
+                               <span class="n">SmallVectorImpl</span><span class="o">&lt;</span><span class="n">MCRegister</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">NewVRegs</span><span class="p">,</span>
+                               <span class="k">const</span> <span class="n">SmallVirtRegSet</span> <span class="o">&amp;</span><span class="n">FixedRegisters</span><span class="p">)</span> <span class="p">{</span>
+  <span class="n">MCRegister</span> <span class="n">PhysReg</span><span class="p">;</span>
+  <span class="k">for</span> <span class="p">(</span><span class="k">auto</span> <span class="n">I</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">E</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">end</span><span class="p">();</span> <span class="n">I</span> <span class="o">!=</span> <span class="n">E</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">PhysReg</span><span class="p">;</span> <span class="o">++</span><span class="n">I</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">assert</span><span class="p">(</span><span class="o">*</span><span class="n">I</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">Matrix</span><span class="o">-&gt;</span><span class="n">checkInterference</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">,</span> <span class="o">*</span><span class="n">I</span><span class="p">))</span> <span class="p">{</span>
+      <span class="k">if</span> <span class="p">(</span><span class="n">I</span><span class="p">.</span><span class="n">isHint</span><span class="p">())</span>
+        <span class="k">return</span> <span class="o">*</span><span class="n">I</span><span class="p">;</span>
+      <span class="n">PhysReg</span> <span class="o">=</span> <span class="o">*</span><span class="n">I</span><span class="p">;</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  <span class="c1">// ...</span>
+  <span class="k">return</span> <span class="n">PhysReg</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>替换成：</strong></p>
+
+<div class="language-c++ highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">MCRegister</span> <span class="n">RAGreedy</span><span class="o">::</span><span class="n">tryAssign</span><span class="p">(</span><span class="k">const</span> <span class="n">LiveInterval</span> <span class="o">&amp;</span><span class="n">VirtReg</span><span class="p">,</span>
+                               <span class="n">AllocationOrder</span> <span class="o">&amp;</span><span class="n">Order</span><span class="p">,</span>
+                               <span class="n">SmallVectorImpl</span><span class="o">&lt;</span><span class="n">MCRegister</span><span class="o">&gt;</span> <span class="o">&amp;</span><span class="n">NewVRegs</span><span class="p">,</span>
+                               <span class="k">const</span> <span class="n">SmallVirtRegSet</span> <span class="o">&amp;</span><span class="n">FixedRegisters</span><span class="p">)</span> <span class="p">{</span>
+  <span class="n">MCRegister</span> <span class="n">PhysReg</span><span class="p">;</span>
+
+  <span class="c1">// ===== 随机化分配顺序 =====</span>
+  <span class="k">if</span> <span class="p">(</span><span class="n">ObfShuffle</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// 为每个函数+每个vreg生成不同的随机序列</span>
+    <span class="kt">unsigned</span> <span class="n">Seed</span> <span class="o">=</span> <span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="o">&gt;</span><span class="p">(</span>
+        <span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">high_resolution_clock</span><span class="o">::</span><span class="n">now</span><span class="p">()</span>
+          <span class="p">.</span><span class="n">time_since_epoch</span><span class="p">()</span>
+          <span class="p">.</span><span class="n">count</span><span class="p">());</span>
+    <span class="c1">// 混入 vreg 编号使同一函数内不同 vreg 的顺序也不同</span>
+    <span class="n">Seed</span> <span class="o">^=</span> <span class="n">Register</span><span class="o">::</span><span class="n">virtReg2Index</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">.</span><span class="n">reg</span><span class="p">())</span> <span class="o">*</span> <span class="mi">2654435761u</span><span class="p">;</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">mt19937</span> <span class="n">RNG</span><span class="p">(</span><span class="n">Seed</span><span class="p">);</span>
+
+    <span class="c1">// 收集所有候选物理寄存器</span>
+    <span class="n">SmallVector</span><span class="o">&lt;</span><span class="n">MCPhysReg</span><span class="p">,</span> <span class="mi">16</span><span class="o">&gt;</span> <span class="n">Hints</span><span class="p">;</span>
+    <span class="n">SmallVector</span><span class="o">&lt;</span><span class="n">MCPhysReg</span><span class="p">,</span> <span class="mi">16</span><span class="o">&gt;</span> <span class="n">NonHints</span><span class="p">;</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="k">auto</span> <span class="n">I</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">E</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">end</span><span class="p">();</span> <span class="n">I</span> <span class="o">!=</span> <span class="n">E</span><span class="p">;</span> <span class="o">++</span><span class="n">I</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">if</span> <span class="p">(</span><span class="n">I</span><span class="p">.</span><span class="n">isHint</span><span class="p">())</span>
+        <span class="n">Hints</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="o">*</span><span class="n">I</span><span class="p">);</span>
+      <span class="k">else</span>
+        <span class="n">NonHints</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="o">*</span><span class="n">I</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// 分别打乱 hints 和 non-hints</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">Hints</span><span class="p">.</span><span class="n">size</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span>
+      <span class="n">std</span><span class="o">::</span><span class="n">shuffle</span><span class="p">(</span><span class="n">Hints</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">Hints</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">RNG</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">NonHints</span><span class="p">.</span><span class="n">size</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span>
+      <span class="n">std</span><span class="o">::</span><span class="n">shuffle</span><span class="p">(</span><span class="n">NonHints</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">NonHints</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span> <span class="n">RNG</span><span class="p">);</span>
+
+    <span class="c1">// 先尝试 hints（仍然优先，但顺序随机）</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">MCPhysReg</span> <span class="n">Reg</span> <span class="o">:</span> <span class="n">Hints</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">Matrix</span><span class="o">-&gt;</span><span class="n">checkInterference</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">,</span> <span class="n">Reg</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Reg</span><span class="p">;</span> <span class="c1">// hint 命中直接返回</span>
+    <span class="p">}</span>
+
+    <span class="c1">// 再尝试 non-hints（顺序随机）</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">MCPhysReg</span> <span class="n">Reg</span> <span class="o">:</span> <span class="n">NonHints</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">Matrix</span><span class="o">-&gt;</span><span class="n">checkInterference</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">,</span> <span class="n">Reg</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">PhysReg</span> <span class="o">=</span> <span class="n">Reg</span><span class="p">;</span>
+        <span class="k">break</span><span class="p">;</span>  <span class="c1">// 找到第一个可用的就行</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">PhysReg</span> <span class="o">||</span> <span class="n">NewVRegs</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span>
+      <span class="k">return</span> <span class="n">PhysReg</span><span class="p">;</span>
+
+    <span class="c1">// 如果上面没找到，走正常 eviction 路径</span>
+    <span class="c1">// 下面的代码和原版一致</span>
+    <span class="k">for</span> <span class="p">(</span><span class="k">auto</span> <span class="n">I</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">E</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">end</span><span class="p">();</span> <span class="n">I</span> <span class="o">!=</span> <span class="n">E</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">PhysReg</span><span class="p">;</span> <span class="o">++</span><span class="n">I</span><span class="p">)</span> <span class="p">{</span>
+      <span class="n">assert</span><span class="p">(</span><span class="o">*</span><span class="n">I</span><span class="p">);</span>
+      <span class="k">if</span> <span class="p">(</span><span class="n">Matrix</span><span class="o">-&gt;</span><span class="n">checkInterference</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">,</span> <span class="o">*</span><span class="n">I</span><span class="p">)</span> <span class="o">==</span> <span class="n">LiveRegMatrix</span><span class="o">::</span><span class="n">IK_VirtReg</span><span class="p">)</span>
+        <span class="n">PhysReg</span> <span class="o">=</span> <span class="o">*</span><span class="n">I</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">PhysReg</span><span class="p">;</span>
+  <span class="p">}</span>
+  <span class="c1">// ===== 随机化结束 =====</span>
+
+  <span class="c1">// ----- 原有逻辑不变 -----</span>
+  <span class="k">for</span> <span class="p">(</span><span class="k">auto</span> <span class="n">I</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span> <span class="n">E</span> <span class="o">=</span> <span class="n">Order</span><span class="p">.</span><span class="n">end</span><span class="p">();</span> <span class="n">I</span> <span class="o">!=</span> <span class="n">E</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">PhysReg</span><span class="p">;</span> <span class="o">++</span><span class="n">I</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">assert</span><span class="p">(</span><span class="o">*</span><span class="n">I</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">Matrix</span><span class="o">-&gt;</span><span class="n">checkInterference</span><span class="p">(</span><span class="n">VirtReg</span><span class="p">,</span> <span class="o">*</span><span class="n">I</span><span class="p">))</span> <span class="p">{</span>
+      <span class="k">if</span> <span class="p">(</span><span class="n">I</span><span class="p">.</span><span class="n">isHint</span><span class="p">())</span>
+        <span class="k">return</span> <span class="o">*</span><span class="n">I</span><span class="p">;</span>
+      <span class="n">PhysReg</span> <span class="o">=</span> <span class="o">*</span><span class="n">I</span><span class="p">;</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+  <span class="c1">// ... 原有代码继续 ...</span>
+</code></pre></div></div>
+
+<p><strong>关键点：</strong> 需要保留 <code class="language-plaintext highlighter-rouge">tryAssign</code> 函数中原有的<strong>后半段代码</strong>不变（通常涉及 <code class="language-plaintext highlighter-rouge">CostPerUseLimit</code>、<code class="language-plaintext highlighter-rouge">Cascade</code> 等逻辑）。我们只是在函数开头插入了一个 <code class="language-plaintext highlighter-rouge">if (ObfShuffle) { ... }</code> 分支，如果没开启就走原来的路径。</p>
+
+<h3 id="重写开发">重写开发</h3>
+
+<h6 id="capstone配置">capstone配置</h6>
+
+<p>下载<code class="language-plaintext highlighter-rouge">capstone</code>源码，之后使用<code class="language-plaintext highlighter-rouge">cmake</code>去<code class="language-plaintext highlighter-rouge">build</code>项目生成<code class="language-plaintext highlighter-rouge">lib</code>文件，这样就可以使用了。编译命令：</p>
+
+<div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cmake -B build -G <span class="s2">"Visual Studio 17 2022"</span> -A x64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DCAPSTONE_BUILD_SHARED_LIBS=OFF -DCAPSTONE_BUILD_STATIC_LIBS=ON -DCAPSTONE_ARCHITECTURE_DEFAULT=OFF -DCAPSTONE_X86_SUPPORT=ON -DCAPSTONE_BUILD_DIET=ON -DCAPSTONE_BUILD_TESTS=OFF -DCAPSTONE_BUILD_CSTOOL=OFF
+
+cmake --build build --config Release
+</code></pre></div></div>
+
+<p>之后在你要使用<code class="language-plaintext highlighter-rouge">capstone</code>的项目中的：<code class="language-plaintext highlighter-rouge">属性-&gt;链接器-&gt;附加库目录</code>中填上<code class="language-plaintext highlighter-rouge">lib</code>的路径（可以用<code class="language-plaintext highlighter-rouge">$(ProjectDir)</code>相对项目文件的目录），然后在<code class="language-plaintext highlighter-rouge">属性-&gt;链接器-&gt;输入-&gt;附加依赖项</code>中填上<code class="language-plaintext highlighter-rouge">lib</code>的名称（比如<code class="language-plaintext highlighter-rouge">capstone.lib</code>）即可。</p>
+
+
+      
+    </div>
+
+    <div>
+      
+        
+
+      
+    </div>
+
+    <footer class="post-footer">
+      
+
+      
+      
+        <div class="post-nav" id="post-nav-id">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/ai/2025/10/01/AI/" rel="next" title="AI">
+                <i class="fa fa-chevron-left"></i> AI
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/itemlearn/2025/03/15/ItemLearn/" rel="prev" title="ItemLearn">
+                ItemLearn <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+      
+
+      
+    </footer>
+  </article>
+
+</div>
+
+
+          </div>
+        </div>
+        
+          
+
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-inner">
+
+      
+        
+        
+        
+
+
+
+
+
+
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目錄
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            本站概覽
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <img class="site-author-image" itemprop="image"
+               src="/assets/images/avatar.gif"
+               alt="C65mael" />
+          <p class="site-author-name" itemprop="name">C65mael</p>
+           
+              <p class="site-description motion-element" itemprop="description">Liberty🍊, Equality🗽, Fraternity🍄</p>
+          
+        </div>
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+              <a href="/archives/">
+                <span class="site-state-item-count">22</span>
+                <span class="site-state-item-name">文章</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/">
+                <span class="site-state-item-count">17</span>
+                <span class="site-state-item-name">分類</span>
+              </a>
+            </div>
+          
+
+          
+
+        </nav>
+
+        
+        
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+        </div>
+
+        
+        
+
+        
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+            
+            
+            
+
+
+
+
+
+
+
+
+            
+              <div class="post-toc-content">
+    <ol class=nav>
+      <li class="nav-item nav-level-3"> <a class="nav-link" href="#vm"> <span class="nav-text">VM</span> </a> <ol class="nav-child"> <li class="nav-item nav-level-6"> <a class="nav-link" href="#代码块与变异"> <span class="nav-text">代码块与变异</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#函数调用流程"> <span class="nav-text">函数调用流程</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#流程结构"> <span class="nav-text">流程结构</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#参数转移"> <span class="nav-text">参数转移</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#合流"> <span class="nav-text">合流</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#代码漂移"> <span class="nav-text">代码漂移</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#栈机"> <span class="nav-text">栈机</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#堆机"> <span class="nav-text">堆机</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#opcode"> <span class="nav-text">opcode</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#代码变形"> <span class="nav-text">代码变形</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#膨胀"> <span class="nav-text">膨胀</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#分发"> <span class="nav-text">分发</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#万用门"> <span class="nav-text">万用门</span> </a> </li> </ol> </li> <li class="nav-item nav-level-3"> <a class="nav-link" href="#llvm"> <span class="nav-text">LLVM</span> </a> <ol class="nav-child"> <li class="nav-item nav-level-6"> <a class="nav-link" href="#编译llvm-clang"> <span class="nav-text">编译llvm clang</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#自定义llvm-ir-pass"> <span class="nav-text">自定义llvm IR Pass</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#创建cmake配置文件"> <span class="nav-text">创建CMake配置文件</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#自定义machinefunction-pass"> <span class="nav-text">自定义MachineFunction Pass</span> </a> </li> <li class="nav-item nav-level-6"> <a class="nav-link" href="#自定义寄存器分配顺序"> <span class="nav-text">自定义寄存器分配顺序</span> </a> </li> </ol> </li> <li class="nav-item nav-level-3"> <a class="nav-link" href="#重写开发"> <span class="nav-text">重写开发</span> </a> <ol class="nav-child"> <li class="nav-item nav-level-6"> <a class="nav-link" href="#capstone配置"> <span class="nav-text">capstone配置</span> </a> </li> </ol> </li>
+    </ol>
+  </div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright" >
+  
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">C65mael</span>
+</div>
+
+
+<div class="powered-by">
+</div>
+
+
+</div>
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+   
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  
+  
+  
+  
+  <script type="text/javascript" src="/assets/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/assets/js/src/utils.js?v=5.1.1"></script>
+
+  <script type="text/javascript" src="/assets/js/src/motion.js?v=5.1.1"></script>
+
+
+
+  
+    <div class="search-popup-overlay" style="display: none;"></div>
+<div class="popup search-popup local-search-popup" style="display: none;">
+  <input type="text" id="local-search-input" placeholder="Search...">
+  <div id="local-search-result"></div>
+  <span class="popup-btn-close">×</span>
+</div>
+
+<script>
+(function () {
+  var searchData = [];
+  var loaded = false;
+  var loading = false;
+
+  // Preload search.json on page load
+  function preloadSearch() {
+    if (loaded || loading) return;
+    loading = true;
+    $.ajax({
+      url: '/search.json',
+      dataType: 'json',
+      cache: true,
+      timeout: 10000
+    }).done(function (data) {
+      if (Array.isArray(data)) {
+        searchData = data;
+        loaded = true;
+      } else {
+        console.warn('search.json: unexpected format', data);
+      }
+    }).fail(function (xhr, status, err) {
+      console.error('search.json load failed:', status, err);
+    }).always(function () {
+      loading = false;
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+  }
+
+  function render(keywords) {
+    var box = $('#local-search-result');
+    if (!box.length) return;
+    box.empty();
+    if (!loaded) {
+      if (loading) {
+        box.append('<p class="search-result-empty">Loading...</p>');
+      } else {
+        preloadSearch();
+        box.append('<p class="search-result-empty">Loading...</p>');
+      }
+      return;
+    }
+    var matchCount = 0;
+    searchData.forEach(function (item) {
+      var title = String(item.title || '').trim();
+      var content = String(item.content || '').trim();
+      var url = item.url || '';
+      var isMatch = false;
+      for (var i = 0; i < keywords.length; i++) {
+        var kw = keywords[i];
+        if (!kw) continue;
+        if (title.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+        if (content.toLowerCase().indexOf(kw) !== -1) {
+          isMatch = true;
+          break;
+        }
+      }
+      if (isMatch) {
+        matchCount++;
+        var snippet = content ? content.substring(0, 200) : '';
+        var html = '<a href="' + escapeHtml(url) + '" class="search-result">';
+        html += '<p class="search-result-title">' + escapeHtml(title) + '</p>';
+        if (snippet) html += '<p class="search-result-content">' + escapeHtml(snippet) + '...</p>';
+        html += '</a>';
+        box.append(html);
+      }
+    });
+    if (matchCount === 0) {
+      box.append('<p class="search-result-empty">No results found</p>');
+    }
+  }
+
+  // Open popup
+  $(document).on('click', '.popup-trigger', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeIn(200);
+    $('.search-popup').fadeIn(200, function () {
+      $('#local-search-input').focus();
+    });
+    if (!loaded && !loading) preloadSearch();
+  });
+
+  // Close popup
+  $(document).on('click', '.popup-btn-close', function (e) {
+    e.stopPropagation();
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  $(document).on('click', '.search-popup-overlay', function () {
+    $('.search-popup-overlay').fadeOut(200);
+    $('.search-popup').fadeOut(200);
+  });
+
+  // ESC to close
+  $(document).on('keydown', function (e) {
+    if (e.keyCode === 27) {
+      $('.search-popup-overlay').fadeOut(200);
+      $('.search-popup').fadeOut(200);
+    }
+  });
+
+  // Search on input
+  $(document).on('input', '#local-search-input', function () {
+    var v = String($(this).val() || '').trim().toLowerCase();
+    if (!v) {
+      $('#local-search-result').empty();
+      return;
+    }
+    var keywords = v.split(/[\s\-]+/);
+    render(keywords);
+  });
+
+  // Preload when DOM is ready
+  $(document).ready(function () {
+    preloadSearch();
+  });
+})();
+</script>
+  
+
+  
+  
+
+  <script type="text/javascript" src="/assets/js/src/scrollspy.js?v=5.1.1"></script>
+<script type="text/javascript" src="/assets/js/src/post-details.js?v=5.1.1"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/assets/js/src/bootstrap.js?v=5.1.1"></script>
+
+
+</body>
+</html>
+

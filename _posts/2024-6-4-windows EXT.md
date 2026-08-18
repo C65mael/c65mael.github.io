@@ -4458,4 +4458,495 @@ __except(UnhandledExceptionFilter(GetExceptionInformation())
 
   ![image](https://c65mael.github.io/myassets/tsdx.png)
 
-- 
+- 调试器与被调试程序如何建立起联系
+
+  1. 创建被调试程序进程（`CreateProcess`）
+  2. 附加被调试程序进程（`DebugActiveProcess`）
+
+  通过`ida`找到对应的`api`地址。注意从`Windows 7`开始，为了提高系统的模块化和灵活性，微软引入了一种名为API集的机制。所以`api`的定义一般在`KernelBase.dll`中。
+
+  下面是大致的调用流程：
+
+  ![image](https://c65mael.github.io/myassets/dbgdy.png)
+
+  通过`NtCreateDebugObject`创建的结构体如下，这个就是调试对象：
+
+  ```c++
+  typedef struct _DEBUG_OBJECT {
+      KEVENT EventsPresent;    // 当事件列表被填充时设置的事件
+      FAST_MUTEX Mutex;        // 互斥锁用于保护结构
+      LIST_ENTRY EventList;    // 等待调试器干预的事件队列
+      ULONG Flags;             // 对象的属性
+  } DEBUG_OBJECT, *PDEBUG_OBJECT;
+  ```
+
+  所以建立的联系如下（注意，在`win11`中是找`TEB`的`0x16A8`处）：
+
+  ![image](https://c65mael.github.io/myassets/dbglc.png)
+
+###### 调试事件的采集
+
+- 调试事件
+
+  在上面的链表`_DEBUG_OBJECT.EventList`存储的就是调试事件，当被调试程序产生调试事件时，它会写到这个位置的节点中。调试器会取出这个调试事件并处理。
+
+- 调试事件种类
+
+  ```c++
+  typedef enum _DBGKM_APINUMBER
+  {
+      DbgKmExceptionApi = 0,    //异常
+      DbgKmCreateThreadApi = 1, //创建线程
+      DbgKmCreateProcessApi = 2,//创建进程
+      DbgKmExitThreadApi = 3,   //线程退出
+      DbgKmExitProcessApi = 4,  //进程退出
+      DbgKmLoadDllApi = 5,      //加载DLL
+      DbgKmUnloadDllApi = 6,    //卸载DLL
+      DbgKmErrorReportApi = 7,  //已废弃
+      DbgKmMaxApiNumber = 8,    //最大值
+  } DBGKM_APINUMBER; 
+  ```
+
+  只要触发上面行为就会生成一个调试事件。
+
+- 调试事件采集函数
+
+  调试事件是通过调试事件采集函数生成调试事件并写到链表中的，所以采集函数一定会在上面行为的必经之路上调用。
+
+  ```c++
+  //创建进程、线程的必经函数
+  PspUserThreadStartup() --> DbgkCreateThread() --> （调用）DbgkpSendApiMessage(x, x)
+      
+  //退出线程、进程的必经函数
+  PspExitThread() --> DbgkExitThread() / DbgkExitProcess() --> （调用）DbgkpSendApiMessage(x, x)
+      
+  //加载模块的必经函数
+  NtMapViewOfSection() --> DbgkMapViewOfSection() --> （调用）DbgkpSendApiMessage(x, x)
+      
+  //卸载模块的必经函数
+  NtUnMapViewOfSection() --> DbgkUnMapViewOfSection() --> （调用）DbgkpSendApiMessage(x, x)
+  ```
+
+  之所以会调用不同的`Dbgk`采集函数是因为不同种类的调试事件的消息（属性）不同，消息结构如下：
+
+  ```c++
+  typedef struct _DBGKM_APIMSG {
+      PORT_MESSAGE h;
+      DBGKM_APINUMBER ApiNumber;
+      NTSTATUS ReturnedStatus;
+      union {
+          DBGKM_EXCEPTION Exception;
+          DBGKM_CREATE_THREAD CreateThread;
+          DBGKM_CREATE_PROCESS CreateProcessInfo;
+          DBGKM_EXIT_THREAD ExitThread;
+          DBGKM_EXIT_PROCESS ExitProcess;
+          DBGKM_LOAD_DLL LoadDll;
+          DBGKM_UNLOAD_DLL UnloadDll;
+      } u;
+  } DBGKM_APIMSG, *PDBGKM_APIMSG;
+  
+  ```
+
+
+###### 调试事件的处理
+
+- 调试器的处理代码
+
+  1. 关联
+
+     就是让调试器与被调试程序关联起来，打开文件或者附加。
+
+  2. 调试循环
+
+     就是循环查询事件链表，取出并处理事件。
+
+- 创建进程调试代码如下：
+
+  ```c++
+  #include <windows.h>
+  #include <stdio.h>
+  
+  int main() {
+      const char* filename = "C:\\WINDOWS\\NOTEPAD.EXE";
+      STARTUPINFO si = { sizeof(si) };
+      PROCESS_INFORMATION pi;
+      DEBUG_EVENT dbgEvent;
+  
+      if (!CreateProcess(NULL, (LPSTR)filename, NULL, NULL, FALSE,
+          DEBUG_PROCESS | DEBUG_ONLY_THIS_PROCESS, NULL, NULL, &si, &pi))    //关联
+      {
+          printf("进程创建失败：%lu\n", GetLastError());
+          return 1;
+      }
+  
+      //调试循环
+      while (WaitForDebugEvent(&dbgEvent, INFINITE)) {
+          switch (dbgEvent.dwDebugEventCode) {
+          case CREATE_PROCESS_DEBUG_EVENT: puts("[+] 创建进程"); break;
+          case EXIT_PROCESS_DEBUG_EVENT:   puts("[-] 退出进程"); break;
+          case CREATE_THREAD_DEBUG_EVENT:  puts("[+] 创建线程"); break;
+          case EXIT_THREAD_DEBUG_EVENT:    puts("[-] 退出线程"); break;
+          case LOAD_DLL_DEBUG_EVENT:       puts("[+] 加载模块"); break;
+          case UNLOAD_DLL_DEBUG_EVENT:     puts("[-] 卸载模块"); break;
+          case EXCEPTION_DEBUG_EVENT:      puts("[!] 异常事件"); /*printf("EXCEPTION_DEBUG_EVENT：0x%X\n",dbgEvent.u.Exception.ExceptionRecord.ExceptionAddress);*/ break;
+          default:                         break;
+          }
+          ContinueDebugEvent(dbgEvent.dwProcessId, dbgEvent.dwThreadId, DBG_CONTINUE);
+      }
+  
+      return 0;
+  }
+  ```
+
+  运行注释中的代码会发现在`0x77448188`处有异常事件，要理解这个行为首先回顾进程的创建流程：
+
+  1. 映射`EXE`文件
+  2. 创建内核对象`EPROCESS`
+  3. 映射`ntdll.dll`
+  4. 创建线程内核对象`ETHREAD`
+  5. 系统启动线程，映射`DLL`（`ntdll.LdrInitializeThunk`初始化进程）线程开始执行
+
+  所以`LdrInitializeThunk`的流程如下：
+
+  - `LdrInitializeThunk` 是用户态加载器初始化入口。
+  - 第一个线程执行 `LdrpInitializeProcess`，检查 `PEB->BeingDebugged`。
+  - 若被调试，则下系统断点（调用 `DbgBreakPoint`）。
+  - 调试器因此接收到最初的调试事件 —— **系统断点**。
+
+  ```
+  PspUserThreadStartup
+         ↓
+  LdrInitializeThunk
+         ↓
+   ┌──[是否是第一个线程]────────┐
+   │          是               │ 否
+   ↓                           ↓
+  LdrpInitializeProcess()   LdrpInitializeThread()
+   ↓
+  检查 PEB->BeingDebugged
+   ↓
+  若为调试状态 → DbgBreakPoint() → 触发系统断点事件
+  ```
+
+- 附加进程调试代码如下：
+
+  ```c++
+  #include <windows.h>
+  #include <stdio.h>
+  
+  int main() {
+      DWORD pid;
+      DEBUG_EVENT dbgEvent;
+  
+      printf("请输入要附加调试的进程 PID：");
+      scanf("%lu", &pid);
+  
+      if (!DebugActiveProcess(pid)) {
+          printf("附加失败：%lu\n", GetLastError());
+          return 1;
+      }
+  
+      while (WaitForDebugEvent(&dbgEvent, INFINITE)) {
+          switch (dbgEvent.dwDebugEventCode) {
+          case CREATE_PROCESS_DEBUG_EVENT: puts("[+] 创建进程"); break;
+          case EXIT_PROCESS_DEBUG_EVENT:   puts("[-] 退出进程"); break;
+          case CREATE_THREAD_DEBUG_EVENT:  puts("[+] 创建线程"); break;
+          case EXIT_THREAD_DEBUG_EVENT:    puts("[-] 退出线程"); break;
+          case LOAD_DLL_DEBUG_EVENT:       puts("[+] 加载模块"); break;
+          case UNLOAD_DLL_DEBUG_EVENT:     puts("[-] 卸载模块"); break;
+          case EXCEPTION_DEBUG_EVENT:      puts("[!] 异常事件"); break;
+          default: break;
+          }
+          ContinueDebugEvent(dbgEvent.dwProcessId, dbgEvent.dwThreadId, DBG_CONTINUE);
+      }
+  
+      return 0;
+  }
+  ```
+
+  运行代码后也可以发现捕获了一些事件，但是这个进程是附加上的。加载模块之类的事件应该早就加载完了，为什么还能捕获对应事件呢？
+
+  其实是因为调试器附加后需要获取一些信息，比如加载了哪些`DLL`，有哪些线程等。所以`DbgkpPostFakeProcessCreateMessages`函数会发送假（杜撰）的消息，让人看起来是进程刚刚创建一样。这样调试器就可以通过假消息获取对应进程的信息。
+
+###### 异常的处理流程
+
+- `UnhandledExceptionFilter`执行流程
+
+  1. 检查是否被调试
+
+     - 调用 **`NtQueryInformationProcess`** 查询当前进程是否正在被调试。
+     - **如果正在被调试：**
+       返回 `EXCEPTION_CONTINUE_SEARCH`，此时异常会进入**第二轮异常分发**（交给调试器处理）。
+
+  2. 如果没有被调试
+
+     查询是否通过 **`SetUnhandledExceptionFilter`** 注册了未处理异常的处理函数。
+
+     - **✅ 已注册：**
+
+       调用用户注册的处理函数。
+
+     - **❌ 未注册：**
+
+       系统弹出错误对话框，提示用户选择：是终止程序，还是启动即时调试器。
+
+  3. 用户未启用即时调试器
+
+     如果用户并未选择启动调试器，函数返回 **`EXCEPTION_EXECUTE_HANDLER`**，程序进入默认异常处理过程（通常终止）。
+
+- `UnhandledExceptionFilter`流程
+
+  ```
+                  ┌─> 被调试中 → 返回 EXCEPTION_CONTINUE_SEARCH → 第二次分发
+  异常发生 ──> 检查是否调试
+                  └─> 未被调试 → 检查是否注册未处理异常过滤器
+                                  │
+                                  ├─> 已注册 → 调用过滤函数
+                                  ├─> 未注册 → 弹窗询问用户
+                                  │               ├─ 启动调试器
+                                  │               └─ 不启调试器 → 返回 EXCEPTION_EXECUTE_HANDLER
+                                  └─> 程序终止
+  ```
+
+- 异常的处理流程
+
+  ```mermaid
+  graph TD
+      A[引发异常] --> B{程序被调试?};
+      B -- 是 --> C[发送调试事件给调试器（第一次）];
+      B -- 否 --> E[寻找异常处理器];
+      C --> D{调试器处理了异常?};
+      D -- 是 --> J[程序继续执行];
+      D -- 否 --> E;
+      E --> F{异常处理器处理了异常?};
+      F -- 是 --> J;
+      F -- 否 --> G{程序被调试?};
+      G -- 是 --> H[发送调试事件给调试器（第二次）];
+      G -- 否 --> K[程序结束];
+      H --> I{调试器处理了异常?};
+      I -- 是 --> J;
+      I -- 否 --> K;
+  ```
+
+###### 软件断点
+
+- 概述
+
+  调试的本质就是调试程序想方设法在被调试程序中触发异常。一旦触发异常，那么生成调试事件后调试程序就会接管被调试程序。所以调试的过程其实就是异常处理的过程。
+
+- 定义
+
+  软件断点是实现的本质就是在下断点的地方插入`int3`，也被称之为`CC`断点。
+
+- 简单实现
+
+  ```c++
+  #include <windows.h>
+  #include <stdio.h>
+  
+  const BYTE INT3 = 0xCC;
+  BYTE originalByte;
+  PROCESS_INFORMATION pi;
+  
+  int main() {
+      const char* filename = "C:\\WINDOWS\\NOTEPAD.EXE";
+      STARTUPINFO si = { sizeof(si) };
+      DEBUG_EVENT dbgEvent;
+      DWORD bpAddr;
+  
+      if (!CreateProcess(NULL, (LPSTR)filename, NULL, NULL, FALSE,
+          DEBUG_PROCESS | DEBUG_ONLY_THIS_PROCESS,
+          NULL, NULL, &si, &pi))
+      {
+          printf("创建进程失败：%lu\n", GetLastError());
+          return 1;
+      }
+  
+      // 等待进程创建事件
+      WaitForDebugEvent(&dbgEvent, INFINITE);
+      ContinueDebugEvent(dbgEvent.dwProcessId, dbgEvent.dwThreadId, DBG_CONTINUE);
+  
+      // 手动输入断点地址
+      printf("输入断点地址 (十六进制)：");
+      scanf("%x", &bpAddr);
+  
+      // 读取原字节并写入 INT3
+      ReadProcessMemory(pi.hProcess, (LPCVOID)bpAddr, &originalByte, 1, NULL);
+      WriteProcessMemory(pi.hProcess, (LPVOID)bpAddr, &INT3, 1, NULL);
+      FlushInstructionCache(pi.hProcess, (LPCVOID)bpAddr, 1);
+  
+      // 主调试循环
+      while (WaitForDebugEvent(&dbgEvent, INFINITE)) {
+          if (dbgEvent.dwDebugEventCode == EXCEPTION_DEBUG_EVENT &&
+              dbgEvent.u.Exception.ExceptionRecord.ExceptionCode == EXCEPTION_BREAKPOINT)
+          {
+              printf("[*] 命中断点 at 0x%p\n",
+                     dbgEvent.u.Exception.ExceptionRecord.ExceptionAddress);
+  
+              // 恢复原指令字节
+              WriteProcessMemory(pi.hProcess,
+                  dbgEvent.u.Exception.ExceptionRecord.ExceptionAddress,
+                  &originalByte, 1, NULL);
+  
+              // 调整 EIP 执行位置
+              CONTEXT ctx;
+              ctx.ContextFlags = CONTEXT_CONTROL;
+              GetThreadContext(pi.hThread, &ctx);
+  #ifdef _WIN64
+              ctx.Rip--;
+  #else
+              ctx.Eip--;
+  #endif
+              SetThreadContext(pi.hThread, &ctx);
+          }
+  
+          ContinueDebugEvent(dbgEvent.dwProcessId, dbgEvent.dwThreadId, DBG_CONTINUE);
+      }
+  
+      CloseHandle(pi.hProcess);
+      CloseHandle(pi.hThread);
+      return 0;
+  }
+  ```
+
+###### 内存断点
+
+- 核心`API`：`VirtualProtectEx`
+
+  ```c++
+  BOOL VirtualProtectEx(
+      HANDLE hProcess,       // 目标进程句柄
+      LPVOID lpAddress,      // 需要修改保护属性的内存区域起始地址
+      SIZE_T dwSize,         // 内存区域大小
+      DWORD flNewProtect,    // 期望设置的新属性
+      PDWORD lpflOldProtect  // 原内存保护属性（输出）
+  );
+  ```
+
+- 内存断点原理
+
+  - 通过修改**被调试进程的内存页访问属性**，使其在被访问时触发异常（页异常：`nt !_KiTrap0E`）。
+
+  - 典型做法：
+
+    使用`VirtualProtectEx`将指定代码区域的属性修改为：
+
+    - `PAGE_NOACCESS（PTE P = 0）`：禁止访问，任意读/写/执行都会触发异常。
+    - `PAGE_EXECUTE_READ（PTE P = 1, RW = 0, NX = 0）`：只允许读取与执行，不允许写入。
+
+  - 注意这样设置内存断点是以页（`4KB`）为单位的，因为上面的属性是以页为单位的。
+
+- 简单实现
+
+  ```c++
+  #include <windows.h>
+  #include <stdio.h>
+  
+  PROCESS_INFORMATION pi;
+  DWORD originalProtect, bpAddr;
+  
+  BOOL MemBreakPointHandler(EXCEPTION_DEBUG_INFO* info) {
+      DWORD addr = (DWORD)info->ExceptionRecord.ExceptionInformation[1];
+      DWORD access = (DWORD)info->ExceptionRecord.ExceptionInformation[0];
+  
+      if ((addr >> 12) == (bpAddr >> 12)) {
+          printf("[*] 命中内存断点  Addr: 0x%X  Access: %X\n", addr, access);
+  
+          // 恢复原保护
+          VirtualProtectEx(pi.hProcess, (LPVOID)bpAddr, 1, originalProtect, &originalProtect);
+          return TRUE;
+      }
+      return FALSE;
+  }
+  
+  int main() {
+      const char* filename = "C:\\WINDOWS\\NOTEPAD.EXE";
+      STARTUPINFO si = { sizeof(si) };
+      DEBUG_EVENT dbgEvent;
+  
+      if (!CreateProcess(NULL, (LPSTR)filename, NULL, NULL, FALSE,
+          DEBUG_PROCESS | DEBUG_ONLY_THIS_PROCESS, NULL, NULL, &si, &pi))
+      {
+          printf("创建进程失败：%lu\n", GetLastError());
+          return 1;
+      }
+  
+      while (WaitForDebugEvent(&dbgEvent, INFINITE)) {
+          BOOL handled = TRUE;
+          if (dbgEvent.dwDebugEventCode == CREATE_PROCESS_DEBUG_EVENT) {
+              bpAddr = (DWORD)dbgEvent.u.CreateProcessInfo.lpStartAddress;
+              VirtualProtectEx(pi.hProcess, (LPVOID)bpAddr, 1, PAGE_NOACCESS, &originalProtect);
+              printf("[+] 设置内存断点 PageAddr: 0x%X\n", bpAddr);
+          }
+          else if (dbgEvent.dwDebugEventCode == EXCEPTION_DEBUG_EVENT &&
+              dbgEvent.u.Exception.ExceptionRecord.ExceptionCode == EXCEPTION_ACCESS_VIOLATION)
+          {
+              handled = MemBreakPointHandler(&dbgEvent.u.Exception);
+          }
+  
+          ContinueDebugEvent(dbgEvent.dwProcessId,
+              dbgEvent.dwThreadId,
+              handled ? DBG_CONTINUE : DBG_EXCEPTION_NOT_HANDLED);
+      }
+  
+      CloseHandle(pi.hProcess);
+      CloseHandle(pi.hThread);
+      return 0;
+  }
+  ```
+
+###### 硬件断点
+
+- 概述
+
+  `CPU`提供了调试寄存器（`DR0 ~ DR7`）来支持硬件断点。通过这些寄存器，可在指定地址触发硬件级异常（不改动代码，单步异常：`nt !_KiTrap01`）。
+
+- 设置硬件断点
+
+  ![image](https://c65mael.github.io/myassets/tsjcq.png)
+
+  1. 主要寄存器
+
+     |   寄存器    |                    功能说明                    |
+     | :---------: | :--------------------------------------------: |
+     | **DR0–DR3** | 存放 4 个断点地址（最多同时支持 4 个硬件断点） |
+     |   **DR6**   |     断点状态寄存器（记录哪一个断点被触发）     |
+     |   **DR7**   |    断点控制寄存器（配置断点启用状态与类型）    |
+
+  2. `DR7`控制寄存器详解
+
+     1. 断点启用控制位
+
+        `L0/G0 ~ L3/G3`：控制`DR0 ~ DR3`是否启用。
+
+        - **Lx**：局部断点（仅当前任务有效）
+        - **Gx**：全局断点（所有任务有效）
+        - 每次异常后，`Lx`位会清零，`Gx`不会清零。
+
+     2. 断点长度（`LENx`）
+
+        | LEN 位值 | 监控字节数 |
+        | :------: | :--------: |
+        |    00    |   1 字节   |
+        |    01    |   2 字节   |
+        |    11    |   4 字节   |
+
+     3. 断点类型（`RWx`）
+
+        | RW 位值 |         断点类型         |
+        | :-----: | :----------------------: |
+        |   00    | 执行断点（代码执行触发） |
+        |   01    |  写入断点（写操作触发）  |
+        |   11    |  访问断点（读写均触发）  |
+
+  3. 处理硬件断点
+
+     1. 当硬件断点触发时，`CPU`产生异常：`STATUS_SINGLE_STEP`（单步异常）。
+
+     2. 查看`DR6`寄存器：
+
+        其中的`B0 ~ B3`位指示哪个断点被触发。
+
+        - 若`B0 = 1`，则`DR0`的断点命中；
+        - 若`B1 = 1`，则`DR1`命中；以此类推。
+

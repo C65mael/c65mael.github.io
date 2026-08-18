@@ -4,5 +4,17 @@
   a {
     display: inline-block;
     margin: 10px;
+    padding: 2px 10px;
+    background: $gainsboro;
+    border: 1px solid $grey-light;
+    color: $whitesmoke;
+    border-radius: 6px;
+    @include the-transition();
+
+    &:hover {
+      background: $black-dim;
+      border-color: $blue;
+      color: $blue;
+    }
   }
 }

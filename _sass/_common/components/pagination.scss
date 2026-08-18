@@ -1,7 +1,7 @@
 .pagination {
   margin: 120px 0 40px;
   text-align: center;
-  border-top: 1px solid $pagination-border;
+  border-top: 1px solid $border-color;
 }
 
 .page-number-basic {
@@ -19,11 +19,15 @@
   .prev, .next, .page-number {
     @extend .page-number-basic;
     border-bottom: 0;
-    border-top: 1px solid $pagination-link-border;
-    transition-property: border-color;
+    border-top: 1px solid transparent;
+    color: $blue;
+    transition-property: color, border-color;
     @include the-transition();
 
-    &:hover { border-top-color: $pagination-link-hover-border; }
+    &:hover {
+      color: $blue-bright;
+      border-top-color: $blue;
+    }
   }
 
   .space {
@@ -36,9 +40,9 @@
   .next { margin-right: 0; }
 
   @at-root %page-number-current {
-    color: $pagination-active-color;
-    background: $pagination-active-bg;
-    border-top-color: $pagination-active-border;
+    color: $whitesmoke;
+    background: transparent;
+    border-top-color: $blue;
   }
 
   .page-number.current {
@@ -53,9 +57,9 @@
     .prev, .next, .page-number {
       margin-bottom: 10px;
       border-top: 0;
-      border-bottom: 1px solid $pagination-link-border;
+      border-bottom: 1px solid $border-color;
 
-      &:hover { border-bottom-color: $pagination-link-hover-border; }
+      &:hover { border-bottom-color: $blue; }
     }
   }
 }

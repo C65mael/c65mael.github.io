@@ -20,10 +20,13 @@
     font-size: 13px;
     line-height: inherit;
     border-bottom: 1px solid $menu-link-border;
-    transition-property: border-color;
+    color: $whitesmoke;
     @include the-transition();
 
-    @at-root %menu-a-hover { border-bottom-color: $menu-link-hover-border; }
+    @at-root %menu-a-hover {
+      border-bottom-color: $menu-link-hover-border;
+      color: $menu-link-hover-border;
+    }
     &:hover { @extend %menu-a-hover; }
   }
 

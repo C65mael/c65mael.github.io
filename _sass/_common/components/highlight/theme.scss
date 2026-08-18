@@ -20,6 +20,25 @@ $highlight_theme : jekyll-config("highlight_theme");
   ) !global;
 }
 
+@if $highlight_theme == "github_dark" {
+  $highlight-background   : #161b22 !global;
+  $highlight-current-line : #1c2128 !global;
+  $highlight-selection    : #264f78 !global;
+  $highlight-foreground   : #c9d1d9 !global;
+  $highlight-comment      : #8b949e !global;
+  $highlight-red          : #ff7b72 !global;
+  $highlight-orange       : #ffa657 !global;
+  $highlight-yellow       : #d2a8ff !global;
+  $highlight-green        : #7ee787 !global;
+  $highlight-aqua         : #79c0ff !global;
+  $highlight-blue         : #a5d6ff !global;
+  $highlight-purple       : #d2a8ff !global;
+  $highlight-gutter       : (
+    color: #6e7681,
+    bg-color: #161b22
+  ) !global;
+}
+
 @if $highlight_theme == "night" {
   $highlight-background   : #1d1f21 !global;
   $highlight-current-line : #282a2e !global;

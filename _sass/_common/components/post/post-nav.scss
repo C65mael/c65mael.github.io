@@ -1,8 +1,9 @@
 .post-nav {
   display: table;
-  margin-top: 15px;
+  margin-top: 40px;
+  padding-top: 10px;
   width: 100%;
-  border-top: 1px solid $gainsboro;
+  border-top: 1px solid $border-color;
 }
 
 .post-nav-divider {
@@ -21,11 +22,12 @@
     display: block;
     line-height: 25px;
     font-size: 14px;
-    color: $link-color;
+    color: $grey-dark;
     border-bottom: none;
+    @include the-transition();
 
     &:hover {
-      color: $link-hover-color;
+      color: $blue;
       border-bottom: none;
     }
 

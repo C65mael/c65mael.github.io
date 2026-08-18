@@ -5,12 +5,15 @@
 }
 
 body {
-  position: relative; // Required by scrollspy
+  position: relative;
   font-family: $font-family-base;
   font-size: $font-size-base;
   line-height: $line-height-base;
   color: $text-color;
   background: $body-bg-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 
   @include mobile() { padding-right: 0 !important; }
   @include tablet() { padding-right: 0 !important; }
@@ -44,12 +47,18 @@ p { margin: 0 0 25px 0; }
 a {
   color: $link-color;
   text-decoration: none;
-  border-bottom: 1px solid $grey-dark;
+  border-bottom: none;
   word-wrap: break-word;
+  @include the-transition();
 
   &:hover {
     color: $link-hover-color;
-    border-bottom-color: $link-decoration-hover-color;
+  }
+}
+
+.post-body a {
+  &:hover {
+    text-decoration: underline;
   }
 }
 
@@ -67,23 +76,20 @@ img {
 
 
 hr {
-  margin: 40px 0;
-  height: 3px;
+  margin: 32px 0;
+  height: 1px;
   border: none;
-  background-color: $gray-lighter;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    white,
-    white 4px,
-    transparent 4px,
-    transparent 8px
-  );
+  background-color: $border-color;
+  background-image: none;
 }
 
 blockquote {
-  padding: 0 15px;
+  padding: 0 1em;
   color: $grey-dim;
-  border-left: 4px solid $gray-lighter;
+  border-left: 4px solid $border-color;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
 
   cite::before {
     content: "-";

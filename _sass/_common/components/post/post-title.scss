@@ -15,6 +15,7 @@
   border-bottom: none;
   line-height: 1.2;
   vertical-align: top;
+  @include the-transition();
 
   &::before {
     content: "";
@@ -23,15 +24,18 @@
     height: 2px;
     bottom: 0;
     left: 0;
-    background-color: #000;
+    background-color: $blue;
     visibility: hidden;
     @include transform(scaleX(0));
     @include the-transition();
   }
 
-  &:hover::before {
-    visibility: visible;
-    @include transform(scaleX(1));
+  &:hover {
+    color: $blue;
+    &::before {
+      visibility: visible;
+      @include transform(scaleX(1));
+    }
   }
 
   .fa { font-size: 16px; }

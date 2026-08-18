@@ -5,6 +5,18 @@
   a {
     display: inline-block;
     margin-right: 10px;
+    padding: 2px 8px;
     font-size: 13px;
+    background: $gainsboro;
+    border: 1px solid $grey-light;
+    color: $whitesmoke;
+    border-radius: 6px;
+    @include the-transition();
+
+    &:hover {
+      background: $black-dim;
+      border-color: $blue;
+      color: $blue;
+    }
   }
 }
